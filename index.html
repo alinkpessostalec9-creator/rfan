@@ -157,6 +157,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);b
 .erreur{display:none;color:var(--red);font-size:13px;margin-top:5px}
 .invalide .erreur{display:block}
 .invalide input,.invalide select,.invalide textarea{border-color:var(--red)}
+.tel{display:flex;gap:8px;align-items:center}.tel .plus{font-weight:700;font-size:18px;color:var(--muted)}.tel #f-ind{width:82px;flex:none;text-align:center;font-weight:700}.tel #f-ind[readonly]{background:#f1f4fa}
 .pot{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .envoyer{width:100%;justify-content:center;font-size:17px;padding:15px}
 .envoyer:disabled{opacity:.6;cursor:wait;transform:none}
@@ -305,11 +306,11 @@ footer .copy{font-size:13px;color:#93a3cf;margin-top:10px}
 
       <div class="grille2">
         <div class="champ" data-champ="nom"><label for="f-nom">Nom et prénom(s) *</label><input id="f-nom" name="nom" type="text" maxlength="100" autocomplete="name"><div class="erreur">Indiquez votre nom complet.</div></div>
-        <div class="champ" data-champ="pays"><label for="f-pays">Pays de résidence *</label><input id="f-pays" name="pays" type="text" list="liste-pays" maxlength="60" autocomplete="country-name"><div class="erreur">Choisissez votre pays dans la liste.</div></div>
+        <div class="champ" data-champ="pays"><label for="f-pays">Pays de résidence *</label><select id="f-pays" name="pays" autocomplete="country-name"><option value="">Choisir votre pays</option></select><div class="erreur">Choisissez votre pays.</div></div>
         <div class="champ" data-champ="email"><label for="f-email">Adresse e-mail *</label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email"><div class="erreur">Adresse e-mail invalide.</div></div>
         <div class="champ" data-champ="email2"><label for="f-email2">Confirmez l'e-mail *</label><input id="f-email2" name="email2" type="email" maxlength="120" autocomplete="off"><div class="erreur">Les deux adresses sont différentes.</div></div>
       </div>
-      <div class="champ" data-champ="whatsapp"><label for="f-wa">Numéro WhatsApp *</label><p class="aide">Avec l'indicatif du pays, par exemple +229 01 00 00 00 00</p><input id="f-wa" name="whatsapp" type="tel" maxlength="25" autocomplete="tel"><div class="erreur">Commencez par + et l'indicatif du pays.</div></div>
+      <div class="champ" data-champ="whatsapp"><label for="f-wa">Numéro WhatsApp *</label><p class="aide">L'indicatif s'ajoute tout seul quand vous choisissez votre pays.</p><div class="tel"><span class="plus">+</span><input id="f-ind" name="indicatif" type="tel" inputmode="numeric" maxlength="4" placeholder="229" aria-label="Indicatif du pays"><input id="f-wa" name="whatsapp" type="tel" inputmode="numeric" maxlength="20" autocomplete="tel-national" placeholder="01 00 00 00 00"></div><div class="erreur">Choisissez votre pays puis tapez votre numéro (sans l'indicatif).</div></div>
 
       <!-- Pack -->
       <div data-pour="pack">
@@ -414,7 +415,7 @@ footer .copy{font-size:13px;color:#93a3cf;margin-top:10px}
   <p class="copy">© 2026 R Fan · Stalec ALINKPESSO, Biostatisticien · Fondateur de R Fan</p>
 </footer>
 
-<datalist id="liste-pays"></datalist>
+
 
 <script>
 /* ======================= CONFIGURATION (modifiable) ======================= */
@@ -433,8 +434,10 @@ document.querySelectorAll("[data-achat]").forEach(a => { a.href = CONFIG["LIEN_M
 document.querySelectorAll('[data-prix="pack"]').forEach(e => e.textContent = CONFIG.PRIX_PACK);
 document.querySelectorAll('[data-prix="manuel"]').forEach(e => e.textContent = CONFIG.PRIX_MANUEL);
 
-const PAYS = ["Bénin","Burkina Faso","Burundi","Cameroun","Centrafrique","Comores","Congo (Brazzaville)","Congo (RDC)","Côte d'Ivoire","Djibouti","Gabon","Guinée","Guinée équatoriale","Haïti","Madagascar","Mali","Maroc","Mauritanie","Niger","Rwanda","Sénégal","Tchad","Togo","Tunisie","Algérie","Belgique","Canada","France","Luxembourg","Suisse","Afrique du Sud","Allemagne","Angola","Cabo Verde","Égypte","Espagne","États-Unis","Éthiopie","Gambie","Ghana","Guinée-Bissau","Italie","Kenya","Liberia","Maurice","Nigeria","Ouganda","Pays-Bas","Portugal","Royaume-Uni","São Tomé-et-Principe","Seychelles","Sierra Leone","Tanzanie","Zambie","Zimbabwe","Autre pays"];
-document.getElementById("liste-pays").innerHTML = PAYS.map(p => `<option value="${p.replace(/"/g, "&quot;")}">`).join("");
+const INDICATIFS = {"Bénin":"229","Burkina Faso":"226","Burundi":"257","Cameroun":"237","Centrafrique":"236","Comores":"269","Congo (Brazzaville)":"242","Congo (RDC)":"243","Côte d'Ivoire":"225","Djibouti":"253","Gabon":"241","Guinée":"224","Guinée équatoriale":"240","Haïti":"509","Madagascar":"261","Mali":"223","Maroc":"212","Mauritanie":"222","Niger":"227","Rwanda":"250","Sénégal":"221","Tchad":"235","Togo":"228","Tunisie":"216","Algérie":"213","Belgique":"32","Canada":"1","France":"33","Luxembourg":"352","Suisse":"41","Afrique du Sud":"27","Allemagne":"49","Angola":"244","Cabo Verde":"238","Égypte":"20","Espagne":"34","États-Unis":"1","Éthiopie":"251","Gambie":"220","Ghana":"233","Guinée-Bissau":"245","Italie":"39","Kenya":"254","Liberia":"231","Maurice":"230","Nigeria":"234","Ouganda":"256","Pays-Bas":"31","Portugal":"351","Royaume-Uni":"44","São Tomé-et-Principe":"239","Seychelles":"248","Sierra Leone":"232","Tanzanie":"255","Zambie":"260","Zimbabwe":"263","Autre pays":""};
+const PAYS = Object.keys(INDICATIFS);
+document.getElementById("f-pays").insertAdjacentHTML("beforeend", PAYS.map(p => `<option>${p}</option>`).join(""));
+document.getElementById("f-pays").addEventListener("change", e => { const ind = INDICATIFS[e.target.value]; const c = document.getElementById("f-ind"); if (ind) { c.value = ind; c.readOnly = true; } else { c.value = ""; c.readOnly = false; c.focus(); } document.getElementById("f-wa").focus(); });
 const debut = Date.now();
 const form = document.getElementById("form");
 let service = "pack";
@@ -477,7 +480,7 @@ const regles = {
   nom: () => val("nom").length >= 3,
   email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")),
   email2: () => val("email2").toLowerCase() === val("email").toLowerCase(),
-  whatsapp: () => /^\+\d{8,15}$/.test(val("whatsapp").replace(/[\s.\-()]/g, "")),
+  whatsapp: () => /^\d{1,4}$/.test(val("indicatif")) && /^\d{6,12}$/.test(val("whatsapp").replace(/\D/g, "")),
   pays: () => PAYS.includes(val("pays")),
   niveau: () => !!coche("niveau"), manuel: () => !!coche("manuel"),
   logiciels: () => coches("logiciels").length > 0, format: () => !!val("format"),
@@ -505,7 +508,7 @@ form.addEventListener("submit", async e => {
   msg.classList.add("cache");
   if (!verifier()) return;
   const d = { formulaire: service, site: val("site"), t: Date.now() - debut, v: idVisiteur(), nom: val("nom"), email: val("email"),
-              whatsapp: val("whatsapp"), pays: val("pays"), source: val("source"), consent: true };
+              whatsapp: "+" + val("indicatif") + val("whatsapp").replace(/\D/g, ""), pays: val("pays"), source: val("source"), consent: true };
   if (service === "pack") d.niveau = coche("niveau");
   if (service === "manuel") d.manuel = coche("manuel");
   if (service === "perso") Object.assign(d, { logiciels: coches("logiciels"), format: val("format"), description: val("description"), delai: val("delai") });
