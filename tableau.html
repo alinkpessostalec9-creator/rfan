@@ -5,65 +5,142 @@
 <title>Tableau de bord | R Fan</title><link rel="icon" href="icone.png">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--nuit:#0b1f4d;--bleu:#1340a8;--jaune:#ffd54a;--rouge:#c4161c;--encre:#14203f;--gris:#4c5873;--trait:#cfd6e6}
-*{box-sizing:border-box}body{margin:0;background:#eef2fa;color:var(--encre);font:19px/1.4 "Times New Roman",Tinos,serif}
-h1,h2,h3,p{margin:0}.w{max-width:980px;margin:0 auto;padding:0 18px}[hidden]{display:none!important}
-header{background:var(--nuit);color:#fff;padding:18px 0}header .w{display:flex;align-items:center;gap:16px}header img{height:50px;background:#fff;border-radius:9px;padding:6px 10px}h1{font-size:29px;line-height:1.1}
-main.w{padding-top:22px;padding-bottom:50px}
-.b{background:#fff;border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
-#cx{max-width:430px;margin:20px auto}#cx label{font-weight:700;display:block}
-input[type=password],input[type=search],select{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #97a4c2;border-radius:9px;margin-top:7px;background:#fff;color:inherit}
-#cx .g{display:flex;gap:10px;align-items:center;font-weight:400;margin:13px 0}#cx .g input{width:20px;height:20px;accent-color:var(--bleu)}
-button{font:700 19px "Times New Roman",Tinos,serif;border:0;border-radius:9px;background:var(--bleu);color:#fff;padding:12px 18px;cursor:pointer}button.s{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu);padding:10px 15px}button:disabled{opacity:.6}
-:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}#er{color:var(--rouge);font-weight:700;margin-top:12px}
-.haut{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}.tot{font-size:78px;font-weight:700;line-height:.95;color:var(--bleu)}.tot+p{font-size:22px}.act{display:flex;gap:9px;flex-wrap:wrap}
-.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--trait);margin-top:18px;padding-top:16px}.ch b{display:block;font-size:33px;line-height:1.1}.ch span{color:var(--gris);font-size:18px}
-.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}h2{font-size:24px;color:var(--bleu);margin-bottom:8px}
-.r{display:grid;grid-template-columns:minmax(110px,1fr) 1.2fr 34px;gap:10px;align-items:center;padding:4px 0}.r i{height:13px;background:var(--bleu);border-radius:3px;display:block}.r b{text-align:right}
-.fi{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-bottom:6px}
-.p{border-top:1px solid var(--trait);padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px}.p:first-child{border-top:0}.p h3{font-size:21px}.p .d{color:var(--gris);font-size:17px;grid-column:1/-1}.p .c{font-weight:700;color:var(--bleu);grid-column:1/-1}.p .li{display:flex;gap:14px;align-items:center}.p a{color:#0d7a3f;font-weight:700}.p a.m{color:var(--bleu)}
-@media(max-width:640px){.ch{grid-template-columns:1fr 1fr}.deux,.fi,.p{grid-template-columns:1fr}.tot{font-size:66px}}
+:root{--nuit:#0b1f4d;--bleu:#1340a8;--jaune:#ffd54a;--rouge:#c4161c;--vert:#0d7a3f;--encre:#14203f;--gris:#4c5873;--trait:#dbe1ee}
+*{box-sizing:border-box}body{margin:0;background:#eef2fa;color:var(--encre);font:18px/1.4 "Times New Roman",Tinos,serif}
+h1,h2,h3,p{margin:0}.w{max-width:1320px;margin:0 auto;padding:0 28px}[hidden]{display:none!important}
+header{background:var(--nuit);color:#fff}header .w{display:flex;align-items:center;gap:18px;min-height:84px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header img{height:50px;background:#fff;border-radius:9px;padding:6px 10px}h1{font-size:29px;line-height:1.1;margin-right:auto}
+.act{display:flex;gap:9px;flex-wrap:wrap}main.w{padding-top:24px;padding-bottom:50px}
+.b{background:#fff;border-radius:13px;padding:22px 24px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
+button{font:700 18px "Times New Roman",Tinos,serif;border:1.5px solid var(--bleu);border-radius:9px;background:var(--bleu);color:#fff;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.6}header button{background:transparent;border-color:#8fa3d6}header button:hover{background:#1b3470}header button.f{background:var(--jaune);border-color:var(--jaune);color:var(--nuit)}header button.f:hover{background:#ffe07a}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+#cx{max-width:430px;margin:30px auto}#cx label{font-weight:700;display:block}#cx .g{display:flex;gap:10px;align-items:center;font-weight:400;margin:13px 0}#cx .g input{width:20px;height:20px;accent-color:var(--bleu)}
+input[type=password],input[type=search],select{width:100%;font:inherit;padding:10px 13px;border:1.5px solid #97a4c2;border-radius:9px;background:#fff;color:inherit}#code{margin-top:7px}
+#er{color:var(--rouge);font-weight:700;margin-top:12px}#info{margin-bottom:14px;font-weight:700;color:var(--rouge)}
+.haut{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-bottom:18px}
+.tot{background:var(--bleu);color:#fff;display:flex;flex-direction:column;justify-content:center}.tot b{font-size:88px;line-height:.95}.tot span{font-size:21px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding-left:0;padding-right:0}.ch div{padding:8px 24px;border-left:1px solid var(--trait)}.ch div:first-child{border-left:0}.ch b{display:block;font-size:44px;line-height:1.1}.ch span{color:var(--gris)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}h2{font-size:23px;color:var(--bleu);margin-bottom:10px}
+.r{display:grid;grid-template-columns:minmax(110px,1fr) 1.2fr 30px;gap:10px;align-items:center;padding:4px 0}.r i{height:13px;background:var(--bleu);border-radius:3px;display:block}.r b{text-align:right}
+.jr{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1.5px solid #97a4c2}.jr div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:15px;font-weight:700}.jr i{display:block;background:var(--bleu);border-radius:3px 3px 0 0}
+.ax{display:flex;justify-content:space-between;color:var(--gris);font-size:16px;margin-top:4px}
+.fi{display:grid;grid-template-columns:auto 1fr 250px;gap:14px;align-items:center;margin-bottom:14px}.fi h2{margin:0 20px 0 0}
+.l,.te{display:grid;grid-template-columns:44px 1.25fr 1.2fr .75fr 1.6fr 1.35fr 1fr 184px;gap:14px;align-items:center;padding:13px 10px}
+.te{background:var(--nuit);color:#fff;font-weight:700;border-radius:9px;padding:10px}.p{border-bottom:1px solid var(--trait)}.p:nth-child(even){background:#f7f9fd}
+.l>*{min-width:0;overflow-wrap:anywhere}.l h3{font-size:19px;line-height:1.2}.l small{color:var(--gris);font-size:16px;display:block}.nu{color:var(--gris)}
+.t{display:block;font-weight:700;color:var(--bleu);line-height:1.3}
+.li{display:flex;gap:8px}.li a{white-space:nowrap;overflow-wrap:normal;font-weight:700;font-size:16px;text-decoration:none;border-radius:8px;padding:7px 10px;background:var(--vert);color:#fff}.li a.m{background:#fff;color:var(--bleu);box-shadow:inset 0 0 0 1.5px var(--bleu)}
+details{padding:0 10px 12px 68px;color:var(--gris)}summary{cursor:pointer;color:var(--bleu);width:max-content}details p{color:var(--encre);max-width:900px;margin-top:4px}
+@media(max-width:1100px){
+ .te{display:none}.l{grid-template-columns:1fr;gap:4px;padding:16px 4px 6px}.l .nu{display:none}.l h3{font-size:21px}.li{margin-top:8px}.li a{font-size:18px;padding:9px 16px}details{padding:4px 4px 14px}
+ .trois{grid-template-columns:1fr}.haut{grid-template-columns:1fr}.p:nth-child(even){background:none}}
+@media(max-width:640px){.w{padding:0 16px}h1{font-size:25px}header img{height:42px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr 1fr;row-gap:12px}.ch div{border:0;padding:4px 20px}.ch b{font-size:36px}.fi{grid-template-columns:1fr;gap:10px}.b{padding:18px}.ch.b{padding:14px 0}}
 </style>
 </head>
 <body>
-<header><div class="w"><img src="logo.png" alt="R Fan"><h1>Tableau de bord</h1></div></header>
+<header><div class="w"><img src="logo.png" alt="R Fan"><h1>Tableau de bord</h1><div class="act" id="act" hidden><button class="f" id="xl">Excel</button><button class="f" id="pdf">PDF</button><button id="maj">Actualiser</button><button id="out">Quitter</button></div></div></header>
 <main class="w">
   <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" inputmode="numeric" autocomplete="current-password" required>
     <label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
   <div id="tb" hidden>
-    <section class="b"><div class="haut"><div><div class="tot" id="tot"></div><p id="tott"></p></div><div class="act"><button id="maj">Actualiser</button><button class="s" id="xl">Télécharger la liste</button><button class="s" id="out">Quitter</button></div></div><div class="ch" id="ch"></div></section>
-    <div class="deux"><section class="b"><h2>Par pays</h2><div id="pays"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
-    <section class="b"><h2>Les inscrits</h2><div class="fi"><input type="search" id="q" placeholder="Chercher un nom, un pays..." aria-label="Chercher"><select id="fc" aria-label="Choix"><option value="">Tous les choix</option><option value="avancée">Formation avancée</option><option value="base">Formation de base</option><option value="conseil">Demande un conseil</option></select></div><div id="li"></div></section>
+    <p id="info" role="alert" hidden></p>
+    <div class="haut"><section class="b tot"><b id="tot"></b><span id="tott"></span></section><section class="b ch" id="ch"></section></div>
+    <div class="trois"><section class="b"><h2>Les 14 derniers jours</h2><div class="jr" id="jr"></div><div class="ax"><span id="j0"></span><span>aujourd'hui</span></div></section><section class="b"><h2>Par pays</h2><div id="pays"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
+    <section class="b"><div class="fi"><h2>Les inscrits</h2><input type="search" id="q" placeholder="Chercher un nom, un pays..." aria-label="Chercher"><select id="fc" aria-label="Choix"><option value="">Tous les choix</option><option value="avancée">Formation avancée</option><option value="base">Formation de base</option><option value="conseil">Demande un conseil</option></select></div>
+      <div class="te"><span>N°</span><span>Nom</span><span>Choix</span><span>Pays</span><span>Contact</span><span>Études</span><span>Niveau avec R</span><span>Écrire</span></div><div id="li"></div></section>
   </div>
 </main>
 <script>
 const API = "https://script.google.com/macros/s/AKfycbzb9VQ6LErXWFIjBmA8b5RVgIxoRBz3OsqF8jY7kBXvTj-9b-loJ4HjlMa4fTLBW6Bj/exec", ESSAI = location.hostname === "localhost";
 const $ = i => document.getElementById(i), h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 let L = [], code = "";
-const jour = t => new Date(t).toLocaleDateString("fr-FR", { timeZone: "Africa/Porto-Novo" }), quand = t => t ? new Date(t).toLocaleString("fr-FR", { timeZone: "Africa/Porto-Novo", dateStyle: "short", timeStyle: "short" }) : "";
-const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Formation de base ; Formation avancée"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Formation avancée"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Je voudrais un conseil"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "test@example.com", etudes: "Master", domaine: "Agronomie", niveau: x[3], acquis: "", choix: x[4], attentes: "Analyser mes données" })) };
+const TZ = { timeZone: "Africa/Porto-Novo" }, jour = t => new Date(t).toLocaleDateString("fr-FR", TZ), quand = t => t ? new Date(t).toLocaleString("fr-FR", { ...TZ, dateStyle: "short", timeStyle: "short" }) : "";
+const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Formation de base ; Formation avancée"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Formation avancée"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Je voudrais un conseil"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
+
+/* WhatsApp ordinaire, jamais WhatsApp Business */
+const UA = navigator.userAgent;
+function wa(n) { n = String(n).replace(/\D/g, "");
+  if (/Android/i.test(UA)) return "intent://send?phone=" + n + "#Intent;scheme=whatsapp;package=com.whatsapp;end";
+  if (/iPhone|iPad|iPod/i.test(UA)) return "whatsapp://send?phone=" + n;
+  return "https://web.whatsapp.com/send?phone=" + n; }
+
 async function charger() {
   const r = ESSAI ? DEMO : await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "tableau", code }) })).json();
   if (r.statut !== "ok" || !Array.isArray(r.inscrits)) throw { m: r.message || "Réponse inattendue." };
-  L = r.inscrits.sort((a, b) => b.date - a.date);
+  L = r.inscrits.map(x => ({ ...x, wa: String(x.wa), choix: String(x.choix) })).sort((a, b) => b.date - a.date);
   const n = f => L.filter(f).length, av = x => x.choix.includes("avancée"), ba = x => x.choix.includes("base"), auj = jour(Date.now());
   $("tot").textContent = L.length; $("tott").textContent = (L.length > 1 ? "inscrits" : "inscrit") + ", dont " + n(x => jour(x.date) === auj) + " aujourd'hui";
   $("ch").innerHTML = [[n(av), "Formation avancée"], [n(ba), "Formation de base"], [n(x => av(x) && ba(x)), "Les deux à la fois"], [r.visites, "Visites de la page"]].map(x => `<div><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join("");
-  barres("pays", x => x.pays); barres("niv", x => x.niveau); liste(); $("cx").hidden = true; $("tb").hidden = false;
+  const J = [...Array(14)].map((_, i) => jour(Date.now() - (13 - i) * 864e5)), N = J.map(j => n(x => jour(x.date) === j)), m = Math.max(1, ...N);
+  $("jr").innerHTML = N.map((v, i) => `<div title="${J[i]} : ${v}">${v || ""}<i style="height:${v / m * 80}%"></i></div>`).join(""); $("j0").textContent = J[0].slice(0, 5);
+  barres("pays", x => x.pays); barres("niv", x => x.niveau); liste(); $("cx").hidden = true; $("tb").hidden = $("act").hidden = false;
 }
 function barres(id, f) { const c = {}; L.forEach(x => { const k = f(x) || "Non précisé"; c[k] = (c[k] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1]), m = t.length ? t[0][1] : 1;
   $(id).innerHTML = t.map(x => `<div class="r"><span>${h(x[0])}</span><i style="width:${x[1] / m * 100}%"></i><b>${x[1]}</b></div>`).join("") || "Pas encore d'inscrit."; }
 const plat = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function liste() { const q = plat($("q").value), c = $("fc").value, t = L.filter(x => (!c || x.choix.includes(c)) && plat([x.nom, x.prenom, x.pays, x.email, x.wa, x.domaine].join(" ")).includes(q));
-  $("li").innerHTML = t.map(x => `<div class="p"><h3>${h(x.nom)} ${h(x.prenom)}</h3><div class="li"><a href="https://wa.me/${x.wa.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a><a class="m" href="mailto:${encodeURIComponent(x.email)}">E-mail</a></div><div class="c">${h(x.choix)}</div><div class="d">${h([x.pays, x.wa, x.email].join(" - "))}</div><div class="d">${h([x.etudes, x.domaine, "R : " + x.niveau].join(" - "))}</div><div class="d">Attentes : ${h(x.attentes)}</div><div class="d">Inscrit le ${h(quand(x.date))}</div></div>`).join("") || "<p>Aucun inscrit à afficher.</p>"; }
+function choisis() { const q = plat($("q").value), c = $("fc").value; return L.filter(x => (!c || x.choix.includes(c)) && plat([x.nom, x.prenom, x.pays, x.email, x.wa, x.domaine].join(" ")).includes(q)); }
+function liste() {
+  $("li").innerHTML = choisis().map(x => `<div class="p"><div class="l"><span class="nu">${L.length - L.indexOf(x)}</span><div><h3>${h(x.nom)} ${h(x.prenom)}</h3><small>${h(quand(x.date))}</small></div><div>${x.choix.split(" ; ").map(c => `<span class="t">${h(c)}</span>`).join("")}</div><span>${h(x.pays)}</span><div>${h(x.wa)}<small>${h(x.email)}</small></div><div>${h(x.etudes)}<small>${h(x.domaine)}</small></div><span>${h(x.niveau)}</span><div class="li"><a href="${wa(x.wa)}" ${/^https/.test(wa(x.wa)) ? 'target="_blank" rel="noopener"' : ""}>WhatsApp</a><a class="m" href="mailto:${encodeURIComponent(x.email)}">E-mail</a></div></div><details><summary>Ses attentes</summary><p>${h(x.attentes)}</p>${x.acquis ? `<p>Sait déjà faire : ${h(x.acquis)}</p>` : ""}</details></div>`).join("") || "<p>Aucun inscrit à afficher.</p>"; }
 $("q").oninput = $("fc").onchange = liste;
 const memo = v => { try { v === null ? localStorage.removeItem("rfan_tb") : v !== undefined && localStorage.setItem("rfan_tb", v); return localStorage.getItem("rfan_tb") || ""; } catch (e) { return ""; } };
-async function ouvrir() { $("go").disabled = $("maj").disabled = true; $("er").hidden = true; try { await charger(); return true; } catch (e) { if (e.m && /Code/.test(e.m)) memo(null); $("tb").hidden = true; $("cx").hidden = false; $("er").textContent = e.m || "Connexion impossible. Vérifiez Internet et réessayez."; $("er").hidden = false; } finally { $("go").disabled = $("maj").disabled = false; } }
+async function ouvrir() { $("go").disabled = $("maj").disabled = true; $("er").hidden = true; try { await charger(); return true; } catch (e) { if (e.m && /Code/.test(e.m)) memo(null); $("tb").hidden = $("act").hidden = true; $("cx").hidden = false; $("er").textContent = e.m || "Connexion impossible. Vérifiez Internet et réessayez."; $("er").hidden = false; } finally { $("go").disabled = $("maj").disabled = false; } }
 $("cx").onsubmit = async e => { e.preventDefault(); code = $("code").value.trim(); if (await ouvrir()) { if ($("garde").checked) memo(code); $("code").value = ""; } };
 $("maj").onclick = ouvrir; $("out").onclick = () => { memo(null); location.reload(); };
-$("xl").onclick = () => { const K = ["Date", "Nom", "Prénom(s)", "Pays", "WhatsApp", "E-mail", "Niveau d'études", "Domaine", "Niveau en R", "Sait déjà faire", "Choix", "Attentes"], c = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
-  const t = [K].concat(L.map(x => [quand(x.date), x.nom, x.prenom, x.pays, x.wa, x.email, x.etudes, x.domaine, x.niveau, x.acquis, x.choix, x.attentes])).map(l => l.map(c).join(";")).join("\r\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = "Inscrits formation R 2027.csv"; a.click(); };
+
+/* Téléchargements : la liste affichée (recherche et choix compris) */
+function donner(oct, type, nom) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([oct], { type })); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+const essayer = f => async () => { $("info").hidden = true; try { await f(); } catch (e) { console.error(e); $("info").textContent = "Le fichier n'a pas pu être créé. Réessayez."; $("info").hidden = false; } };
+
+function zip(F) { // archive sans compression
+  const T = [...Array(256)].map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const enc = new TextEncoder(), P = [], C = []; let pos = 0, tc = 0; const le = (...v) => { const o = []; v.forEach(([x, n]) => { for (let i = 0; i < n; i++) o.push((x >>> (8 * i)) & 255); }); return new Uint8Array(o); };
+  for (const [nom, txt] of F) { const n = enc.encode(nom), d = enc.encode(txt); let c = 0xFFFFFFFF; for (const b of d) c = T[(c ^ b) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
+    const com = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5A21, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    P.push(le([0x04034b50, 4], ...com), n, d); const ce = le([0x02014b50, 4], [20, 2], ...com, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]); C.push(ce, n); tc += ce.length + n.length; pos += 30 + n.length + d.length; }
+  return new Blob([...P, ...C, le([0x06054b50, 4], [0, 2], [0, 2], [F.length, 2], [F.length, 2], [tc, 4], [pos, 4], [0, 2])]);
+}
+function excel(R) {
+  const K = [["N°", 6], ["Date", 17], ["Nom", 18], ["Prénom(s)", 20], ["Pays", 15], ["WhatsApp", 20], ["E-mail", 32], ["Niveau d'études", 16], ["Domaine", 34], ["Niveau avec R", 20], ["Sait déjà faire", 40], ["Choix", 32], ["Attentes", 55]];
+  const X = s => h(String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")), col = i => String.fromCharCode(65 + i), cel = (v, i, l, s) => typeof v === "number" ? `<c r="${col(i)}${l}" s="${s}"><v>${v}</v></c>` : `<c r="${col(i)}${l}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+  const lig = R.map((x, k) => [k + 1, quand(x.date), x.nom, x.prenom, x.pays, x.wa, x.email, x.etudes, x.domaine, x.niveau, x.acquis, x.choix, x.attentes]);
+  const T = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = "http://schemas.openxmlformats.org/", S = M + "spreadsheetml/2006/main", O = M + "officeDocument/2006/relationships", ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  const bord = ["left", "right", "top", "bottom"].map(b => `<${b} style="thin"><color rgb="FFCFD6E6"/></${b}>`).join(""), fin = "M" + (lig.length + 1);
+  return zip([["[Content_Types].xml", T + `<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+    ["_rels/.rels", T + `<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", T + `<workbook xmlns="${S}" xmlns:r="${O}"><sheets><sheet name="Inscrits" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Inscrits!$A$1:$M$${lig.length + 1}</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", T + `<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", T + `<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B1F4D"/></patternFill></fill></fills><borders count="2"><border/><border>${bord}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
+    ["xl/worksheets/sheet1.xml", T + `<worksheet xmlns="${S}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${K.map((k, i) => `<col min="${i + 1}" max="${i + 1}" width="${k[1]}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1" ht="24" customHeight="1">${K.map((k, i) => cel(k[0], i, 1, 1)).join("")}</row>${lig.map((l, k) => `<row r="${k + 2}">${l.map((v, i) => cel(v, i, k + 2, 2)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${fin}"/></worksheet>`]]);
+}
+
+const WIN = { "€": 128, "…": 133, "Œ": 140, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "œ": 156 };
+function octets(s) { return [...String(s == null ? "" : s).replace(/\s+/g, " ")].map(c => { if (WIN[c]) return String.fromCharCode(WIN[c]); if (c.charCodeAt(0) > 255 || c.length > 1) c = plat(c).charAt(0); const k = c.charCodeAt(0); return k > 31 && k < 256 ? c : "?"; }).join(""); }
+async function pdf(R) {
+  try { await Promise.all([document.fonts.load("20px Tinos"), document.fonts.load("bold 20px Tinos")]); } catch (e) {}
+  const cx = document.createElement("canvas").getContext("2d"), larg = (s, t, g) => { cx.font = (g ? "bold " : "") + "100px 'Times New Roman',Tinos,serif"; return cx.measureText(s).width * t / 100; };
+  const W = 842, H = 595, G = 28, t = 9, il = 11, K = [["N°", 24], ["Nom et prénom(s)", 100], ["Choix", 92], ["Pays", 58], ["WhatsApp", 82], ["E-mail", 124], ["Études et domaine", 108], ["Niveau avec R", 64], ["Attentes", 134]];
+  const couper = (s, w, g) => { const o = []; let l = ""; for (let m of String(s == null ? "" : s).split(/\s+/)) { if (l && larg(l + " " + m, t, g) <= w) { l += " " + m; continue; } if (l) o.push(l); while (larg(m, t, g) > w) { let k = m.length - 1; while (k > 1 && larg(m.slice(0, k), t, g) > w) k--; o.push(m.slice(0, k)); m = m.slice(k); } l = m; } o.push(l); return o; };
+  const txt = (s, x, y, z, g, c) => `BT /F${g ? 2 : 1} ${z} Tf ${c || "0.08 0.13 0.25"} rg ${x.toFixed(1)} ${y.toFixed(1)} Td (${octets(s).replace(/[\\()]/g, "\\$&")}) Tj ET\n`, rect = (x, y, w, z, c) => `${c} rg ${x} ${y.toFixed(1)} ${w} ${z.toFixed(1)} re f\n`;
+  const P = []; let c = "", y = 0;
+  const entete = () => { c += rect(G, y - 20, W - 2 * G, 20, "0.043 0.122 0.302"); let x = G; K.forEach(k => { c += txt(k[0], x + 4, y - 13.5, 9.5, 1, "1 1 1"); x += k[1]; }); y -= 20; };
+  c += txt("R Fan - Inscriptions aux formations R 2027", G, H - 44, 19, 1, "0.075 0.25 0.66") + txt(R.length + (R.length > 1 ? " inscrits" : " inscrit") + ", liste du " + quand(Date.now()), G, H - 62, 12, 0); y = H - 76; entete();
+  R.forEach((x, k) => {
+    const cel = [[k + 1], [x.nom + " " + x.prenom, quand(x.date)], x.choix.split(" ; "), [x.pays], [x.wa], [x.email], [x.etudes, x.domaine], [x.niveau], [x.attentes]].map((v, i) => v.flatMap((s, j) => couper(s, K[i][1] - 8, i === 1 && !j).map(l => [l, i === 1 && !j])));
+    let i0 = 0; const n = Math.max(...cel.map(v => v.length));
+    while (i0 < n) { let place = Math.floor((y - 40 - 10) / il); if (place < Math.min(n - i0, 38)) { P.push(c); c = ""; y = H - 32; entete(); place = Math.floor((y - 50) / il); }
+      const m = Math.min(n - i0, place), z = m * il + 8; if (k % 2) c += rect(G, y - z, W - 2 * G, z, "0.955 0.967 0.99"); let X = G;
+      cel.forEach((v, i) => { v.slice(i0, i0 + m).forEach((l, j) => { c += txt(l[0], X + 4, y - 12 - j * il, t, l[1]); }); X += K[i][1]; }); y -= z; c += rect(G, y, W - 2 * G, .6, "0.81 0.84 0.9"); i0 += m; }
+  });
+  P.push(c);
+  const O = ["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Kids[${P.map((_, i) => 5 + 2 * i + " 0 R").join(" ")}]/Count ${P.length}>>`, ...["Times-Roman", "Times-Bold"].map(f => `<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`)];
+  P.forEach((p, i) => { p += txt("Page " + (i + 1) + " / " + P.length, W - G - 50, 20, 9, 0); O.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6 + 2 * i} 0 R>>`, `<</Length ${p.length}>>\nstream\n${p}\nendstream`); });
+  let d = "%PDF-1.4\n"; const pos = O.map((o, i) => { const p = d.length; d += `${i + 1} 0 obj\n${o}\nendobj\n`; return p; }), xr = d.length;
+  d += `xref\n0 ${O.length + 1}\n0000000000 65535 f \n` + pos.map(p => String(p).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<</Size ${O.length + 1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+  return Uint8Array.from(d, z => z.charCodeAt(0));
+}
+$("xl").onclick = essayer(() => donner(excel(choisis()), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Inscrits formation R 2027.xlsx"));
+$("pdf").onclick = essayer(async () => donner(await pdf(choisis()), "application/pdf", "Inscrits formation R 2027.pdf"));
 code = memo(); if (code) ouvrir();
 </script>
 </body>
