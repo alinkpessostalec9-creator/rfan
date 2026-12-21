@@ -117,7 +117,7 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
           <label><input type="checkbox" name="choix" value="Formation avancée"><span><b>Formation avancée</b><small>15 février - 19 mars, 100 000 FCFA</small></span></label>
           <label><input type="checkbox" name="choix" value="Formation de base"><span><b>Formation de base</b><small>Pour ceux qui n'ont pas les prérequis : 25 janvier - 5 février, prix selon le nombre de participants</small></span></label>
           <label><input type="checkbox" name="choix" value="Je voudrais un conseil"><span><b>Je voudrais un conseil</b><small>Je ne sais pas encore laquelle choisir</small></span></label></div><p class="err">Cochez au moins une réponse.</p></div>
-        <div class="c" data-c="attentes"><label for="attentes">Qu'attendez-vous de cette formation ? <span class="o">*</span></label><p class="ind">Par exemple : analyser les données de mon mémoire.</p><textarea id="attentes" name="attentes" maxlength="800"></textarea><p class="err">Dites-nous en quelques mots ce que vous attendez.</p></div>
+        <div class="c"><label for="attentes">Qu'attendez-vous de cette formation ? (facultatif)</label><p class="ind">Par exemple : analyser les données de mon mémoire.</p><textarea id="attentes" name="attentes" maxlength="800"></textarea></div>
       </fieldset>
       <p id="msg" role="alert" hidden></p>
       <button id="b">Envoyer</button>
@@ -180,7 +180,7 @@ const R = {
   email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email")),
   etudes: () => coches("etudes").length > 0, domaines: () => coches("domaines").length > 0 && (!coches("domaines").includes("Autre") || val("autre").length > 1),
   niveau: () => coches("niveau").length > 0, acquis: () => coches("acquis").length > 0,
-  choix: () => coches("choix").length > 0, attentes: () => val("attentes").length > 4
+  choix: () => coches("choix").length > 0
 };
 f.addEventListener("submit", async e => {
   e.preventDefault(); $("msg").hidden = true;
