@@ -200,7 +200,7 @@ f.addEventListener("submit", async e => {
     $("ft").textContent = dbl ? "Vous êtes déjà enregistré(e)" : "Merci " + d.prenom + ", c'est bien reçu";
     $("fx").textContent = dbl ? "Une réponse existe déjà avec cet e-mail ou ce numéro. Pour changer votre choix, écrivez-nous sur WhatsApp." : "Votre choix : " + d.choix.join(", ") + ".";
     $("fm").hidden = dbl;
-    $("fe").textContent = "Nous vous écrivons à " + d.email + ". " + (d.choix.includes("Formation avancée") ? "Vous y trouverez le lien du groupe WhatsApp de la formation avancée." : "Vous y trouverez les informations sur la formation de base.");
+    $("fe").textContent = "Nous vous écrivons à " + d.email + ". " + "Vous y trouverez " + (d.choix.length > 1 ? "les liens des deux groupes WhatsApp : formation avancée et formation de base." : "le lien du groupe WhatsApp de la " + (d.choix[0] === "Formation avancée" ? "formation avancée." : "formation de base."));
     $("fw").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je viens de remplir le formulaire des formations R 2027 (" + d.nom + " " + d.prenom + ").");
     document.querySelectorAll(".cle,header h2,.gal,.mods,.go").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
   } catch (x) { $("msg").textContent = x.m || "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; $("msg").hidden = false; }
