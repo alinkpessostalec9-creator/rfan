@@ -201,7 +201,7 @@ f.addEventListener("submit", async e => {
   } catch (x) { $("msg").textContent = x.m || "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; $("msg").hidden = false; }
   finally { $("b").disabled = false; $("b").textContent = "Envoyer"; }
 });
-if (!ESSAI) fetch(API + "?action=visite&page=formation&v=" + Math.random().toString(36).slice(2, 12) + "&src=" + encodeURIComponent((new URLSearchParams(location.search).get("src") || "direct").slice(0, 60))).catch(() => {});
+try { if (!ESSAI && !localStorage.getItem("rfan_vu")) fetch(API + "?action=visite").then(() => localStorage.setItem("rfan_vu", "1")).catch(() => {}); } catch (e) {}   // une visite par appareil
 </script>
 </body>
 </html>

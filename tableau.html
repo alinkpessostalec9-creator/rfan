@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Tableau de bord | R Fan</title><link rel="icon" href="icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0b1f4d;--bleu:#1340a8;--jaune:#ffd54a;--rouge:#c4161c;--encre:#14203f;--gris:#4c5873;--trait:#cfd6e6}
+*{box-sizing:border-box}body{margin:0;background:#eef2fa;color:var(--encre);font:19px/1.4 "Times New Roman",Tinos,serif}
+h1,h2,h3,p{margin:0}.w{max-width:980px;margin:0 auto;padding:0 18px}[hidden]{display:none!important}
+header{background:var(--nuit);color:#fff;padding:18px 0}header .w{display:flex;align-items:center;gap:16px}header img{height:50px;background:#fff;border-radius:9px;padding:6px 10px}h1{font-size:29px;line-height:1.1}
+main.w{padding-top:22px;padding-bottom:50px}
+.b{background:#fff;border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
+#cx{max-width:430px;margin:20px auto}#cx label{font-weight:700;display:block}
+input[type=password],input[type=search],select{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #97a4c2;border-radius:9px;margin-top:7px;background:#fff;color:inherit}
+#cx .g{display:flex;gap:10px;align-items:center;font-weight:400;margin:13px 0}#cx .g input{width:20px;height:20px;accent-color:var(--bleu)}
+button{font:700 19px "Times New Roman",Tinos,serif;border:0;border-radius:9px;background:var(--bleu);color:#fff;padding:12px 18px;cursor:pointer}button.s{background:#fff;color:var(--bleu);border:1.5px solid var(--bleu);padding:10px 15px}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}#er{color:var(--rouge);font-weight:700;margin-top:12px}
+.haut{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}.tot{font-size:78px;font-weight:700;line-height:.95;color:var(--bleu)}.tot+p{font-size:22px}.act{display:flex;gap:9px;flex-wrap:wrap}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--trait);margin-top:18px;padding-top:16px}.ch b{display:block;font-size:33px;line-height:1.1}.ch span{color:var(--gris);font-size:18px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}h2{font-size:24px;color:var(--bleu);margin-bottom:8px}
+.r{display:grid;grid-template-columns:minmax(110px,1fr) 1.2fr 34px;gap:10px;align-items:center;padding:4px 0}.r i{height:13px;background:var(--bleu);border-radius:3px;display:block}.r b{text-align:right}
+.fi{display:grid;grid-template-columns:1fr 250px;gap:12px;margin-bottom:6px}
+.p{border-top:1px solid var(--trait);padding:15px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px}.p:first-child{border-top:0}.p h3{font-size:21px}.p .d{color:var(--gris);font-size:17px;grid-column:1/-1}.p .c{font-weight:700;color:var(--bleu);grid-column:1/-1}.p .li{display:flex;gap:14px;align-items:center}.p a{color:#0d7a3f;font-weight:700}.p a.m{color:var(--bleu)}
+@media(max-width:640px){.ch{grid-template-columns:1fr 1fr}.deux,.fi,.p{grid-template-columns:1fr}.tot{font-size:66px}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="logo.png" alt="R Fan"><h1>Tableau de bord</h1></div></header>
+<main class="w">
+  <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" inputmode="numeric" autocomplete="current-password" required>
+    <label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
+  <div id="tb" hidden>
+    <section class="b"><div class="haut"><div><div class="tot" id="tot"></div><p id="tott"></p></div><div class="act"><button id="maj">Actualiser</button><button class="s" id="xl">Télécharger la liste</button><button class="s" id="out">Quitter</button></div></div><div class="ch" id="ch"></div></section>
+    <div class="deux"><section class="b"><h2>Par pays</h2><div id="pays"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
+    <section class="b"><h2>Les inscrits</h2><div class="fi"><input type="search" id="q" placeholder="Chercher un nom, un pays..." aria-label="Chercher"><select id="fc" aria-label="Choix"><option value="">Tous les choix</option><option value="avancée">Formation avancée</option><option value="base">Formation de base</option><option value="conseil">Demande un conseil</option></select></div><div id="li"></div></section>
+  </div>
+</main>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzb9VQ6LErXWFIjBmA8b5RVgIxoRBz3OsqF8jY7kBXvTj-9b-loJ4HjlMa4fTLBW6Bj/exec", ESSAI = location.hostname === "localhost";
+const $ = i => document.getElementById(i), h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let L = [], code = "";
+const jour = t => new Date(t).toLocaleDateString("fr-FR", { timeZone: "Africa/Porto-Novo" }), quand = t => t ? new Date(t).toLocaleString("fr-FR", { timeZone: "Africa/Porto-Novo", dateStyle: "short", timeStyle: "short" }) : "";
+const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Formation de base ; Formation avancée"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Formation avancée"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Je voudrais un conseil"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "test@example.com", etudes: "Master", domaine: "Agronomie", niveau: x[3], acquis: "", choix: x[4], attentes: "Analyser mes données" })) };
+async function charger() {
+  const r = ESSAI ? DEMO : await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "tableau", code }) })).json();
+  if (r.statut !== "ok" || !Array.isArray(r.inscrits)) throw { m: r.message || "Réponse inattendue." };
+  L = r.inscrits.sort((a, b) => b.date - a.date);
+  const n = f => L.filter(f).length, av = x => x.choix.includes("avancée"), ba = x => x.choix.includes("base"), auj = jour(Date.now());
+  $("tot").textContent = L.length; $("tott").textContent = (L.length > 1 ? "inscrits" : "inscrit") + ", dont " + n(x => jour(x.date) === auj) + " aujourd'hui";
+  $("ch").innerHTML = [[n(av), "Formation avancée"], [n(ba), "Formation de base"], [n(x => av(x) && ba(x)), "Les deux à la fois"], [r.visites, "Visites de la page"]].map(x => `<div><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join("");
+  barres("pays", x => x.pays); barres("niv", x => x.niveau); liste(); $("cx").hidden = true; $("tb").hidden = false;
+}
+function barres(id, f) { const c = {}; L.forEach(x => { const k = f(x) || "Non précisé"; c[k] = (c[k] || 0) + 1; }); const t = Object.entries(c).sort((a, b) => b[1] - a[1]), m = t.length ? t[0][1] : 1;
+  $(id).innerHTML = t.map(x => `<div class="r"><span>${h(x[0])}</span><i style="width:${x[1] / m * 100}%"></i><b>${x[1]}</b></div>`).join("") || "Pas encore d'inscrit."; }
+const plat = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function liste() { const q = plat($("q").value), c = $("fc").value, t = L.filter(x => (!c || x.choix.includes(c)) && plat([x.nom, x.prenom, x.pays, x.email, x.wa, x.domaine].join(" ")).includes(q));
+  $("li").innerHTML = t.map(x => `<div class="p"><h3>${h(x.nom)} ${h(x.prenom)}</h3><div class="li"><a href="https://wa.me/${x.wa.replace(/\D/g, "")}" target="_blank" rel="noopener">WhatsApp</a><a class="m" href="mailto:${encodeURIComponent(x.email)}">E-mail</a></div><div class="c">${h(x.choix)}</div><div class="d">${h([x.pays, x.wa, x.email].join(" - "))}</div><div class="d">${h([x.etudes, x.domaine, "R : " + x.niveau].join(" - "))}</div><div class="d">Attentes : ${h(x.attentes)}</div><div class="d">Inscrit le ${h(quand(x.date))}</div></div>`).join("") || "<p>Aucun inscrit à afficher.</p>"; }
+$("q").oninput = $("fc").onchange = liste;
+const memo = v => { try { v === null ? localStorage.removeItem("rfan_tb") : v !== undefined && localStorage.setItem("rfan_tb", v); return localStorage.getItem("rfan_tb") || ""; } catch (e) { return ""; } };
+async function ouvrir() { $("go").disabled = $("maj").disabled = true; $("er").hidden = true; try { await charger(); return true; } catch (e) { if (e.m && /Code/.test(e.m)) memo(null); $("tb").hidden = true; $("cx").hidden = false; $("er").textContent = e.m || "Connexion impossible. Vérifiez Internet et réessayez."; $("er").hidden = false; } finally { $("go").disabled = $("maj").disabled = false; } }
+$("cx").onsubmit = async e => { e.preventDefault(); code = $("code").value.trim(); if (await ouvrir()) { if ($("garde").checked) memo(code); $("code").value = ""; } };
+$("maj").onclick = ouvrir; $("out").onclick = () => { memo(null); location.reload(); };
+$("xl").onclick = () => { const K = ["Date", "Nom", "Prénom(s)", "Pays", "WhatsApp", "E-mail", "Niveau d'études", "Domaine", "Niveau en R", "Sait déjà faire", "Choix", "Attentes"], c = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const t = [K].concat(L.map(x => [quand(x.date), x.nom, x.prenom, x.pays, x.wa, x.email, x.etudes, x.domaine, x.niveau, x.acquis, x.choix, x.attentes])).map(l => l.map(c).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + t], { type: "text/csv" })); a.download = "Inscrits formation R 2027.csv"; a.click(); };
+code = memo(); if (code) ouvrir();
+</script>
+</body>
+</html>
