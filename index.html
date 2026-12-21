@@ -32,7 +32,9 @@ figure{margin:0;background:#fff;color:var(--nuit);border-radius:12px;overflow:hi
 figure div{height:168px;padding:10px;display:flex;align-items:center;justify-content:center}figure img{max-width:100%;max-height:100%}
 figcaption{border-top:1px solid var(--trait);padding:8px 10px;font-weight:700;font-size:18px;line-height:1.2;text-align:center;flex:1;display:flex;align-items:center;justify-content:center}
 header p.plus{font-size:20px;margin-top:18px}.plus b{color:#fff}
-.go{display:block;text-align:center;background:var(--jaune);color:var(--nuit);font-weight:700;font-size:23px;border-radius:11px;padding:14px;margin-top:20px;text-decoration:none}.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ret{display:inline-block;color:var(--bleu);font-size:18px;padding:4px 0}.ti{font-size:34px;color:var(--nuit);margin:2px 0 14px;outline:none}
+.etape2 header .cle,.etape2 header h2,.etape2 .gal,.etape2 .plus,.etape2 .pre,.etape2 .go{display:none}
+.go{display:block;text-align:center;background:var(--jaune);color:var(--nuit);font-weight:700;font-size:26px;border-radius:11px;padding:17px;margin-top:0;text-decoration:none}.go:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 .pre{background:#fff;border-radius:14px;padding:24px;margin:0 0 20px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
 .pre h2{font-size:30px;color:var(--bleu)}.pre p{font-size:22px;line-height:1.35;margin-top:4px}
 .base{background:#fff3c4;border-radius:10px;padding:16px 18px;margin-top:16px}.base h3{font-size:22px}.base p{font-size:19px}
@@ -77,15 +79,17 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
   <h2>Ce que vous saurez faire</h2>
   <div class="gal"><figure><div><img src="carte.png" alt="Carte des cas par commune"></div><figcaption>Cartes et analyse spatiale</figcaption></figure><figure><div><img src="nuage.png" alt="Nuage de mots tiré d'avis de patients"></div><figcaption>Nuage de mots-clés</figcaption></figure><figure><div><img src="classification.png" alt="Groupes d'individus sur un plan factoriel"></div><figcaption>Classification et profils</figcaption></figure><figure><div><img src="prevision.png" alt="Courbe avec prévision"></div><figcaption>Séries temporelles et prévision</figcaption></figure><figure><div><img src="survie.png" alt="Deux courbes de survie"></div><figcaption>Analyse de survie</figcaption></figure><figure><div><img src="rda.png" alt="Espèces et variables du milieu"></div><figcaption>RDA et CCA</figcaption></figure></div>
   <p class="plus"><b>Et aussi :</b> ACP, AFC, ACM, régressions linéaire, logistique, multinomiale et de Poisson, modèles mixtes, données de panel, et un projet final.</p>
-  <a class="go" href="#f">Je m'inscris</a>
 </div></header>
 <main class="w">
   <div id="page">
     <section class="pre"><h2>Prérequis</h2>
       <p>Avoir les bases de R, de la statistique descriptive et des tests statistiques.</p>
       <div class="base"><h3>Vous n'avez pas ces bases ?</h3><p>Profitez d'abord de notre <b>formation de base</b>, du 25 janvier au 5 février 2027 : 5 modules, 2 semaines sur Zoom. Le prix dépendra du nombre de participants.</p></div></section>
+    <a class="go" id="go" href="#inscription">Je m'inscris</a>
 
-    <form id="f" novalidate>
+    <form id="f" novalidate hidden>
+      <a class="ret" href="#">Retour à la présentation</a>
+      <h2 class="ti" id="ti" tabindex="-1">Je m'inscris</h2>
       <input class="piege" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset><h2>Vos coordonnées</h2>
         <div class="deux">
@@ -130,6 +134,13 @@ document.querySelectorAll(".ch[data-v]").forEach(d => { const r = d.dataset.r, n
 const PAYS = Object.keys(IND).filter(p => IND[p]).sort((a, b) => a.localeCompare(b, "fr"));
 const plat = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/’/g, "'").toLowerCase().trim();
 const val = n => f.elements[n].value.trim(), coches = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+function etape(premier) {
+  if (!$("fin").hidden) { if (!premier && location.hash !== "#inscription") location.reload(); return; }
+  const n = location.hash === "#inscription"; document.body.classList.toggle("etape2", n); f.hidden = !n;
+  if (!premier || n) scrollTo(0, 0);
+  if (n && !premier) $("ti").focus({ preventScroll: true });
+}
+addEventListener("hashchange", () => etape(false)); etape(true);
 const ESSAI = location.hostname === "localhost";   // sur le PC : essai, rien n'est envoyé
 let auto = "";
 function pays() { const p = PAYS.find(x => plat(x) === plat(val("pays"))); if (p) { if (!val("ind") || val("ind") === auto) { auto = IND[p]; $("ind").value = auto; } } return p; }
