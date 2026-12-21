@@ -64,7 +64,7 @@ button{width:100%;border:0;border-radius:11px;background:var(--bleu);color:#fff;
 button:hover{background:#0f348a}button:disabled{opacity:.65;cursor:wait}button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 .priv{font-size:17px;color:var(--gris);text-align:center;margin-top:12px}
 #msg{background:#fdeaea;color:var(--rouge);border-radius:9px;padding:13px 15px;margin-bottom:14px;font-weight:700}
-#fin{background:#fff;border-radius:14px;padding:30px 26px;box-shadow:0 6px 22px rgba(11,31,77,.12)}#fin h2{font-size:33px;color:var(--bleu)}#fin p{margin-top:12px}
+#fin{background:#fff;border-radius:14px;padding:30px 26px;box-shadow:0 6px 22px rgba(11,31,77,.12)}#fin h2{font-size:33px;color:var(--bleu)}#fin p{margin-top:12px}.cons{background:#fff3c4;border-radius:10px;padding:18px 20px;margin-top:18px}.cons>b{font-size:23px;display:block}.cons[hidden]{display:none}#fe{overflow-wrap:anywhere}
 .wa{display:block;text-align:center;background:#0d7a3f;color:#fff;font-weight:700;font-size:21px;border-radius:11px;padding:14px;margin-top:20px;text-decoration:none}
 .piege{position:absolute;left:-9999px}[hidden]{display:none!important}
 footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;font-size:18px}footer a{color:#fff;font-weight:700;display:inline-block;padding:5px 0}
@@ -126,7 +126,7 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
       <p class="priv">Vos réponses servent uniquement à vous contacter pour ces formations.</p>
     </form>
   </div>
-  <section id="fin" tabindex="-1" style="margin-top:0" hidden><h2 id="ft"></h2><p id="fx"></p><p>Nous vous écrirons sur WhatsApp ou par e-mail pour la suite.</p><a class="wa" id="fw" target="_blank" rel="noopener">Écrire à R Fan sur WhatsApp</a></section>
+  <section id="fin" tabindex="-1" style="margin-top:0" hidden><h2 id="ft"></h2><p id="fx"></p><div class="cons" id="fm"><b>Consultez maintenant votre e-mail</b><p id="fe"></p><p><b>Vous ne voyez rien ?</b> Regardez dans les spams (courrier indésirable). Si vous n'avez toujours rien après quelques minutes, écrivez-nous sur WhatsApp.</p></div><a class="wa" id="fw" target="_blank" rel="noopener">Écrire à R Fan sur WhatsApp</a></section>
 </main>
 <footer><div class="w">Stalec ALINKPESSO, Biostatisticien, Fondateur de R Fan<br>WhatsApp : <a href="https://wa.me/2290158971843">+229 01 58 97 18 43</a><br>E-mail : <a href="mailto:alinkpessostalec9@gmail.com">alinkpessostalec9@gmail.com</a></div></footer>
 <script>
@@ -199,6 +199,8 @@ f.addEventListener("submit", async e => {
     const dbl = r.statut === "doublon";
     $("ft").textContent = dbl ? "Vous êtes déjà enregistré(e)" : "Merci " + d.prenom + ", c'est bien reçu";
     $("fx").textContent = dbl ? "Une réponse existe déjà avec cet e-mail ou ce numéro. Pour changer votre choix, écrivez-nous sur WhatsApp." : "Votre choix : " + d.choix.join(", ") + ".";
+    $("fm").hidden = dbl;
+    $("fe").textContent = "Nous vous écrivons à " + d.email + ". " + (d.choix.includes("Formation avancée") ? "Vous y trouverez le lien du groupe WhatsApp de la formation avancée." : "Vous y trouverez les informations sur la formation de base.");
     $("fw").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je viens de remplir le formulaire des formations R 2027 (" + d.nom + " " + d.prenom + ").");
     document.querySelectorAll(".cle,header h2,.gal,.mods,.go").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
   } catch (x) { $("msg").textContent = x.m || "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; $("msg").hidden = false; }
