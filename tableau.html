@@ -16,7 +16,7 @@ button{font:700 18px "Times New Roman",Tinos,serif;border:1.5px solid var(--bleu
 button:disabled{opacity:.6}header button{background:transparent;border-color:#8fa3d6}header button:hover{background:#1b3470}header button.f{background:var(--jaune);border-color:var(--jaune);color:var(--nuit)}header button.f:hover{background:#ffe07a}
 :focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
 #cx{max-width:430px;margin:30px auto}#cx label{font-weight:700;display:block}#cx .g{display:flex;gap:10px;align-items:center;font-weight:400;margin:13px 0}#cx .g input{width:20px;height:20px;accent-color:var(--bleu)}
-input[type=password],input[type=search],select{width:100%;font:inherit;padding:10px 13px;border:1.5px solid #97a4c2;border-radius:9px;background:#fff;color:inherit}#code{margin-top:7px}
+#code,input[type=search],select{width:100%;font:inherit;padding:10px 13px;border:1.5px solid #97a4c2;border-radius:9px;background:#fff;color:inherit}#code{margin-top:7px}
 #er{color:var(--rouge);font-weight:700;margin-top:12px}#info{margin-bottom:14px;font-weight:700;color:var(--rouge)}
 .haut{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-bottom:18px}
 .tot{background:var(--bleu);color:#fff;display:flex;flex-direction:column;justify-content:center}.tot b{font-size:88px;line-height:.95}.tot span{font-size:21px}
@@ -41,8 +41,8 @@ details{padding:0 10px 12px 68px;color:var(--gris)}summary{cursor:pointer;color:
 <body>
 <header><div class="w"><img src="logo.png" alt="R Fan"><h1>Tableau de bord</h1><div class="act" id="act" hidden><button class="f" id="xl">Excel</button><button class="f" id="pdf">PDF</button><button id="maj">Actualiser</button><button id="out">Quitter</button></div></div></header>
 <main class="w">
-  <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" autocapitalize="none" autocomplete="current-password" required>
-    <label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
+  <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" required>
+    <label class="g"><input type="checkbox" id="voir">Afficher le code</label><label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
   <div id="tb" hidden>
     <p id="info" role="alert" hidden></p>
     <div class="haut"><section class="b tot"><b id="tot"></b><span id="tott"></span></section><section class="b ch" id="ch"></section></div>
@@ -86,6 +86,7 @@ $("q").oninput = $("fc").onchange = liste;
 const memo = v => { try { v === null ? localStorage.removeItem("rfan_tb") : v !== undefined && localStorage.setItem("rfan_tb", v); return localStorage.getItem("rfan_tb") || ""; } catch (e) { return ""; } };
 async function ouvrir() { $("go").disabled = $("maj").disabled = true; $("er").hidden = true; try { await charger(); return true; } catch (e) { if (e.m && /Code/.test(e.m)) memo(null); $("tb").hidden = $("act").hidden = true; $("cx").hidden = false; $("er").textContent = e.m || "Connexion impossible. Vérifiez Internet et réessayez."; $("er").hidden = false; } finally { $("go").disabled = $("maj").disabled = false; } }
 $("cx").onsubmit = async e => { e.preventDefault(); code = $("code").value.trim(); if (await ouvrir()) { if ($("garde").checked) memo(code); $("code").value = ""; } };
+$("voir").onchange = e => { $("code").type = e.target.checked ? "text" : "password"; };
 $("maj").onclick = ouvrir; $("out").onclick = () => { memo(null); location.reload(); };
 
 /* Téléchargements : la liste affichée (recherche et choix compris) */
