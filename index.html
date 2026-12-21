@@ -34,7 +34,7 @@ figure div{height:168px;padding:10px;display:flex;align-items:center;justify-con
 figcaption{border-top:1px solid var(--trait);padding:8px 10px;font-weight:700;font-size:18px;line-height:1.2;text-align:center;flex:1;display:flex;align-items:center;justify-content:center}
 header p.plus{font-size:20px;margin-top:18px}.plus b{color:#fff}
 .ret{display:inline-block;color:var(--bleu);font-size:18px;padding:4px 0}.ti{font-size:34px;color:var(--nuit);margin:2px 0 14px;outline:none}
-.etape2 header .cle,.etape2 header h2,.etape2 .gal,.etape2 .plus,.etape2 .pre,.etape2 .go{display:none}
+.etape2 header .cle,.etape2 header h2,.etape2 .gal,.etape2 .mods,.etape2 .pre,.etape2 .go{display:none}
 .go{display:block;text-align:center;background:var(--jaune);color:var(--nuit);font-weight:700;font-size:26px;border-radius:11px;padding:17px;margin-top:0;text-decoration:none}.go:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 .pre{background:#fff;border-radius:14px;padding:24px;margin:0 0 20px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
 .pre h2{font-size:30px;color:var(--bleu)}.pre p{font-size:22px;line-height:1.35;margin-top:4px}
@@ -68,7 +68,8 @@ button:hover{background:#0f348a}button:disabled{opacity:.65;cursor:wait}button:f
 .wa{display:block;text-align:center;background:#0d7a3f;color:#fff;font-weight:700;font-size:21px;border-radius:11px;padding:14px;margin-top:20px;text-decoration:none}
 .piege{position:absolute;left:-9999px}[hidden]{display:none!important}
 footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;font-size:18px}footer a{color:#fff;font-weight:700;display:inline-block;padding:5px 0}
-@media(max-width:620px){.deux,.ch{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}figure div{height:122px;padding:8px}figcaption{font-size:17px;padding:7px 6px}.cle{grid-template-columns:1fr;gap:10px}.cle div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.cle b{font-size:25px}.cle span{font-size:17px;text-align:right}fieldset{padding:20px 17px}.haut img{height:52px}.cert{font-size:17px;padding:8px 12px}}
+.mods[hidden]{display:none!important}.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:6px}.mods b{display:block;font-size:20px}.mods span{display:block;font-size:18px;opacity:.88;margin-top:3px}
+@media(max-width:620px){.mods{grid-template-columns:1fr}.deux,.ch{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}figure div{height:122px;padding:8px}figcaption{font-size:17px;padding:7px 6px}.cle{grid-template-columns:1fr;gap:10px}.cle div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.cle b{font-size:25px}.cle span{font-size:17px;text-align:right}fieldset{padding:20px 17px}.haut img{height:52px}.cert{font-size:17px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -76,10 +77,11 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
   <div class="haut"><img src="logo.png" alt="R Fan"><div class="cert">Formation certifiante</div></div>
   <h1>Formation avancée</h1>
   <p class="st">en analyse de données avec R</p>
-  <div class="cle"><div><b>15 février 2027</b><span>5 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>100 000 FCFA</b><span>Pour les 15 modules</span></div></div>
+  <div class="cle"><div><b>15 février 2027</b><span>4 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>100 000 FCFA</b><span>Pour les 4 modules</span></div></div>
   <h2>Ce que vous saurez faire</h2>
-  <div class="gal"><figure><div><img src="carte.png" alt="Carte des cas par commune"></div><figcaption>Cartes et analyse spatiale</figcaption></figure><figure><div><img src="nuage.png" alt="Nuage de mots tiré d'avis de patients"></div><figcaption>Nuage de mots-clés</figcaption></figure><figure><div><img src="classification.png" alt="Groupes d'individus sur un plan factoriel"></div><figcaption>Classification et profils</figcaption></figure><figure><div><img src="prevision.png" alt="Courbe avec prévision"></div><figcaption>Séries temporelles et prévision</figcaption></figure><figure><div><img src="survie.png" alt="Deux courbes de survie"></div><figcaption>Analyse de survie</figcaption></figure><figure><div><img src="rda.png" alt="Espèces et variables du milieu"></div><figcaption>RDA et CCA</figcaption></figure></div>
-  <p class="plus"><b>Et aussi :</b> ACP, AFC, ACM, régressions linéaire, logistique, multinomiale et de Poisson, modèles mixtes, données de panel, et un projet final.</p>
+  <div class="gal"><figure><div><img src="carte.png" alt="Carte des cas par commune"></div><figcaption>Cartes et analyse spatiale</figcaption></figure><figure><div><img src="nuage.png" alt="Nuage de mots tiré d'avis de patients"></div><figcaption>Nuage de mots-clés</figcaption></figure><figure><div><img src="classification.png" alt="Groupes d'individus sur un plan factoriel"></div><figcaption>Classification et profils</figcaption></figure><figure><div><img src="prevision.png" alt="Courbe avec prévision"></div><figcaption>Séries temporelles et prévision</figcaption></figure><figure><div><img src="survie.png" alt="Deux courbes de survie"></div><figcaption>Analyse de survie</figcaption></figure><figure><div><img src="acp.png" alt="Communes sur le plan de l'ACP"></div><figcaption>ACP, AFC et ACM</figcaption></figure></div>
+  <h2 style="margin-top:30px">Les 4 modules</h2>
+  <div class="mods"><div><b>1. Méthodes factorielles</b><span>ACP, AFC et ACM, classification (CAH, k-means)</span></div><div><b>2. Régressions</b><span>Linéaire, logistique et extensions, Poisson et binomiale négative</span></div><div><b>3. Temps, survie et texte</b><span>Séries temporelles, analyse de survie, analyse textuelle</span></div><div><b>4. Analyse spatiale et projet</b><span>Analyse spatiale, accompagnement et restitution du projet final</span></div></div>
 </div></header>
 <main class="w">
   <div id="page">
@@ -114,7 +116,7 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
 
       <fieldset><h2>Votre choix</h2>
         <div class="c" data-c="choix" role="group" aria-labelledby="q5"><div class="q" id="q5">Quelle formation souhaitez-vous suivre ? <span class="o">*</span></div><p class="ind">Vous pouvez cocher les deux.</p><div class="ch une">
-          <label><input type="checkbox" name="choix" value="Formation avancée"><span><b>Formation avancée</b><small>15 février - 19 mars, 100 000 FCFA</small></span></label>
+          <label><input type="checkbox" name="choix" value="Formation avancée"><span><b>Formation avancée</b><small>15 février - 12 mars, 100 000 FCFA</small></span></label>
           <label><input type="checkbox" name="choix" value="Formation de base"><span><b>Formation de base</b><small>Pour ceux qui n'ont pas les prérequis : 25 janvier - 5 février, prix selon le nombre de participants</small></span></label>
           <label><input type="checkbox" name="choix" value="Je voudrais un conseil"><span><b>Je voudrais un conseil</b><small>Je ne sais pas encore laquelle choisir</small></span></label></div><p class="err">Cochez au moins une réponse.</p></div>
         <div class="c"><label for="attentes">Qu'attendez-vous de cette formation ? (facultatif)</label><p class="ind">Par exemple : analyser les données de mon mémoire.</p><textarea id="attentes" name="attentes" maxlength="800"></textarea></div>
@@ -198,7 +200,7 @@ f.addEventListener("submit", async e => {
     $("ft").textContent = dbl ? "Vous êtes déjà enregistré(e)" : "Merci " + d.prenom + ", c'est bien reçu";
     $("fx").textContent = dbl ? "Une réponse existe déjà avec cet e-mail ou ce numéro. Pour changer votre choix, écrivez-nous sur WhatsApp." : "Votre choix : " + d.choix.join(", ") + ".";
     $("fw").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je viens de remplir le formulaire des formations R 2027 (" + d.nom + " " + d.prenom + ").");
-    document.querySelectorAll(".cle,header h2,.gal,.plus,.go").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
+    document.querySelectorAll(".cle,header h2,.gal,.mods,.go").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
   } catch (x) { $("msg").textContent = x.m || "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; $("msg").hidden = false; }
   finally { $("b").disabled = false; $("b").textContent = "Envoyer"; }
 });
