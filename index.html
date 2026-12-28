@@ -72,7 +72,14 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
 .bloc{border-top:1px solid #41568c;margin-top:30px;padding-top:26px}.bloc h2.nom{font-size:clamp(30px,6.4vw,44px);line-height:1.1;margin:0}.bloc .cle{margin:18px 0 24px}.bloc h3{font-size:25px;margin:0 0 12px}.bloc .mods{margin-bottom:22px}.bloc .st{font-size:21px;font-weight:400;color:#d6e2ff;margin-top:6px}
 .etape2 .pres,.pres[hidden]{display:none!important}
 .off{color:var(--jaune)!important;font-weight:700}
-.offre{background:var(--jaune);color:var(--nuit);border-radius:10px;padding:16px 20px;margin:22px 0 0;font-size:20px;line-height:1.4}.offre b{display:block;font-size:24px;line-height:1.25;margin-bottom:4px}
+.offres{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:34px 0 6px;align-items:stretch}
+.of{background:#fff;color:var(--nuit);border-radius:14px;padding:26px 24px 20px;display:flex;flex-direction:column;position:relative}.of.top{outline:5px solid var(--jaune)}
+.of h2{margin:0;font-size:28px;line-height:1.15;color:var(--bleu)}.of p{margin:0;color:var(--nuit)}.of .pr{font-size:36px;font-weight:700;line-height:1.1;margin-top:10px}.of p.dl{color:#4a5672}.of .dt{font-weight:700;margin-top:8px}
+.of ul{list-style:none;margin:14px 0 18px;padding:0}.of li{padding:4px 0 4px 26px;position:relative;line-height:1.35}.of li:before{content:"✓";position:absolute;left:0;color:#1f8f4e;font-weight:700}
+.of .go{margin-top:auto;font-size:21px;padding:14px 10px}.of .dtl{color:var(--bleu);text-align:center;margin-top:12px;display:block}
+.bd{position:absolute;top:-18px;right:20px;background:var(--jaune);color:var(--nuit);font-weight:700;border-radius:20px;padding:4px 18px}
+.inc{background:#e3f4e9;border-radius:8px;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px!important}.inc b{background:#1f8f4e;color:#fff;border-radius:6px;padding:2px 10px;font-size:16px}.of .plus{margin-top:12px;font-weight:700}.of .plus+ul{margin-top:4px}
+@media(max-width:640px){.offres{grid-template-columns:1fr;gap:34px}}
 </style>
 </head>
 <body>
@@ -81,7 +88,10 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
   <h1>Formations 2027</h1>
   <p class="st">en analyse de données avec R</p>
   <div class="pres">
-  <p class="offre"><b>Formation avancée : la formation de base est offerte</b>Vous n'avez pas les prérequis ? Inscrivez-vous à la formation avancée et suivez d'abord la formation de base. Vous payez seulement 100 000 F CFA (environ 163 $) pour les deux.</p>
+  <div class="offres">
+    <div class="of"><h2>Formation de base</h2><p class="pr">35 000 F CFA</p><p class="dl">environ 57 $</p><p class="dt">25 janvier - 5 février 2027</p><ul><li>Prise en main de R et RStudio</li><li>Statistique descriptive et graphiques</li><li>Manipulation des données (Tidyverse)</li><li>Tests d'association</li><li>Comparaison de moyennes</li></ul><a class="go" href="#inscription" data-choix="Formation de base">Je choisis la base</a><a class="dtl" href="#base" data-voir="base">Voir les détails</a></div>
+    <div class="of top"><span class="bd">Conseillée</span><h2>Formation avancée</h2><p class="pr">100 000 F CFA</p><p class="dl">environ 163 $</p><p class="dt">15 février - 12 mars 2027</p><p class="inc">Toute la formation de base<b>OFFERTE</b></p><p class="plus">et en plus :</p><ul><li>Méthodes factorielles et classification</li><li>Régressions</li><li>Séries temporelles, survie et texte</li><li>Analyse spatiale, Machine Learning et projet</li></ul><a class="go" href="#inscription" data-choix="Formation avancée">Je choisis l'avancée</a><a class="dtl" href="#avancee" data-voir="avancee">Voir les détails</a></div>
+  </div>
   <section class="bloc" id="base"><h2 class="nom">Formation de base</h2><p class="st">Pour débuter avec R. Aucun prérequis.</p>
   <div class="cle"><div><b>25 janv. - 5 fév. 2027</b><span>2 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>35 000 F CFA</b><span>(environ 57 $) pour les 5 modules</span></div></div>
   <h3>Ce que vous saurez faire</h3>
@@ -154,6 +164,7 @@ function etape(premier) {
   if (n && !premier) $("ti").focus({ preventScroll: true });
 }
 document.querySelectorAll(".go").forEach(x => x.addEventListener("click", () => { f.querySelectorAll("input[name=choix]").forEach(c => { c.checked = c.value === x.dataset.choix; }); }));
+document.querySelectorAll("[data-voir]").forEach(x => x.onclick = e => { e.preventDefault(); document.getElementById(x.dataset.voir).scrollIntoView({ behavior: "smooth" }); });
 addEventListener("hashchange", () => etape(false)); etape(true);
 const ESSAI = location.hostname === "localhost";   // sur le PC : essai, rien n'est envoyé
 let auto = "";
