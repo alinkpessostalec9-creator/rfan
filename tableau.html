@@ -20,7 +20,7 @@ button:disabled{opacity:.6}header button{background:transparent;border-color:#8f
 #er{color:var(--rouge);font-weight:700;margin-top:12px}#info{margin-bottom:14px;font-weight:700;color:var(--rouge)}
 .haut{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-bottom:18px}
 .tot{background:var(--bleu);color:#fff;display:flex;flex-direction:column;justify-content:center}.tot b{font-size:88px;line-height:.95}.tot span{font-size:21px}
-.ch{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding-left:0;padding-right:0}.ch div{padding:8px 24px;border-left:1px solid var(--trait)}.ch div:first-child{border-left:0}.ch b{display:block;font-size:44px;line-height:1.1}.ch span{color:var(--gris)}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding-left:0;padding-right:0}.ch div{padding:8px 24px;border-left:1px solid var(--trait)}.ch div:first-child{border-left:0}.ch b{display:block;font-size:44px;line-height:1.1}.ch span{color:var(--gris)}
 .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}h2{font-size:23px;color:var(--bleu);margin-bottom:10px}
 .r{display:grid;grid-template-columns:minmax(110px,1fr) 1.2fr 30px;gap:10px;align-items:center;padding:4px 0}.r i{height:13px;background:var(--bleu);border-radius:3px;display:block}.r b{text-align:right}
 .jr{display:flex;align-items:flex-end;gap:5px;height:130px;border-bottom:1.5px solid #97a4c2}.jr div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:15px;font-weight:700}.jr i{display:block;background:var(--bleu);border-radius:3px 3px 0 0}
@@ -35,7 +35,7 @@ details{padding:0 10px 12px 68px;color:var(--gris)}summary{cursor:pointer;color:
 @media(max-width:1100px){
  .te{display:none}.l{grid-template-columns:1fr;gap:4px;padding:16px 4px 6px}.l .nu{display:none}.l h3{font-size:21px}.li{margin-top:8px}.li a{font-size:18px;padding:9px 16px}details{padding:4px 4px 14px}
  .trois{grid-template-columns:1fr}.haut{grid-template-columns:1fr}.p:nth-child(even){background:none}}
-@media(max-width:640px){.w{padding:0 16px}h1{font-size:25px}header img{height:42px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr 1fr;row-gap:12px}.ch div{border:0;padding:4px 20px}.ch b{font-size:36px}.fi{grid-template-columns:1fr;gap:10px}.b{padding:18px}.ch.b{padding:14px 0}}
+@media(max-width:640px){.w{padding:0 16px}h1{font-size:25px}header img{height:42px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr 1fr 1fr;row-gap:12px}.ch div{border:0;padding:4px 10px}.ch b{font-size:36px}.fi{grid-template-columns:1fr;gap:10px}.b{padding:18px}.ch.b{padding:14px 0}}
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@ details{padding:0 10px 12px 68px;color:var(--gris)}summary{cursor:pointer;color:
     <p id="info" role="alert" hidden></p>
     <div class="haut"><section class="b tot"><b id="tot"></b><span id="tott"></span></section><section class="b ch" id="ch"></section></div>
     <div class="trois"><section class="b"><h2>Les 14 derniers jours</h2><div class="jr" id="jr"></div><div class="ax"><span id="j0"></span><span>aujourd'hui</span></div></section><section class="b"><h2>Par pays</h2><div id="pays"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
-    <section class="b"><div class="fi"><h2>Les inscrits</h2><input type="search" id="q" placeholder="Chercher un nom, un pays..." aria-label="Chercher"><select id="fc" aria-label="Choix"><option value="">Tous les choix</option><option value="avancée">Formation avancée</option><option value="base">Formation de base</option><option value="conseil">Demande un conseil</option></select></div>
+    <section class="b"><div class="fi"><h2>Les inscrits</h2><input type="search" id="q" placeholder="Chercher un nom, un pays..." aria-label="Chercher"><select id="fc" aria-label="Choix"><option value="">Tous les choix</option><option value="base">Formation de base</option><option value="avancée">Formation avancée</option></select></div>
       <div class="te"><span>N°</span><span>Nom</span><span>Choix</span><span>Pays</span><span>Contact</span><span>Études</span><span>Niveau avec R</span><span>Écrire</span></div><div id="li"></div></section>
   </div>
 </main>
@@ -56,7 +56,7 @@ const API = "https://script.google.com/macros/s/AKfycbzb9VQ6LErXWFIjBmA8b5RVgIxo
 const $ = i => document.getElementById(i), h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 let L = [], code = "";
 const TZ = { timeZone: "Africa/Porto-Novo" }, jour = t => new Date(t).toLocaleDateString("fr-FR", TZ), quand = t => t ? new Date(t).toLocaleString("fr-FR", { ...TZ, dateStyle: "short", timeStyle: "short" }) : "";
-const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Formation de base ; Formation avancée"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Formation avancée"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Je voudrais un conseil"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
+const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Formation de base ; Formation avancée"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Formation avancée"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Formation de base"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
 
 /* WhatsApp ordinaire, jamais WhatsApp Business */
 const UA = navigator.userAgent;
@@ -65,13 +65,15 @@ function wa(n) { n = String(n).replace(/\D/g, "");
   if (/iPhone|iPad|iPod/i.test(UA)) return "whatsapp://send?phone=" + n;
   return "https://web.whatsapp.com/send?phone=" + n; }
 
+// La formation avancée donne droit à la formation de base : une seule formation par inscrit
+const formation = c => c.includes("avancée") ? "Formation avancée" : c.includes("base") ? "Formation de base" : c;
 async function charger() {
   const r = ESSAI ? DEMO : await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "tableau", code }) })).json();
   if (r.statut !== "ok" || !Array.isArray(r.inscrits)) throw { m: r.message || "Réponse inattendue." };
-  L = r.inscrits.map(x => ({ ...x, wa: String(x.wa), choix: String(x.choix) })).sort((a, b) => b.date - a.date);
+  L = r.inscrits.map(x => ({ ...x, wa: String(x.wa), choix: formation(String(x.choix)) })).sort((a, b) => b.date - a.date);
   const n = f => L.filter(f).length, av = x => x.choix.includes("avancée"), ba = x => x.choix.includes("base"), auj = jour(Date.now());
   $("tot").textContent = L.length; $("tott").textContent = (L.length > 1 ? "inscrits" : "inscrit") + ", dont " + n(x => jour(x.date) === auj) + " aujourd'hui";
-  $("ch").innerHTML = [[n(av), "Formation avancée"], [n(ba), "Formation de base"], [n(x => av(x) && ba(x)), "Les deux à la fois"], [r.visites, "Visites de la page"]].map(x => `<div><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join("");
+  $("ch").innerHTML = [[n(ba), "Formation de base"], [n(av), "Formation avancée"], [r.visites, "Visites de la page"]].map(x => `<div><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join("");
   const J = [...Array(14)].map((_, i) => jour(Date.now() - (13 - i) * 864e5)), N = J.map(j => n(x => jour(x.date) === j)), m = Math.max(1, ...N);
   $("jr").innerHTML = N.map((v, i) => `<div title="${J[i]} : ${v}">${v || ""}<i style="height:${v / m * 80}%"></i></div>`).join(""); $("j0").textContent = J[0].slice(0, 5);
   barres("pays", x => x.pays); barres("niv", x => x.niveau); liste(); $("cx").hidden = true; $("tb").hidden = $("act").hidden = false;

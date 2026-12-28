@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" sizes="512x512" href="app-formation.png"><link rel="apple-touch-icon" href="app-formation.png"><meta name="apple-mobile-web-app-title" content="Formation R">
-<title>Formation avancée en analyse de données avec R | R Fan</title>
-<meta name="description" content="Formation certifiante R Fan, à partir du 15 février 2027 sur Zoom : cartes, analyse de survie, prévision, régressions, classification, introduction au Machine Learning. Formation de base prévue avant pour les débutants.">
-<meta property="og:title" content="Formation avancée en analyse de données avec R | R Fan">
-<meta property="og:description" content="Formation certifiante R Fan, à partir du 15 février 2027 sur Zoom : cartes, analyse de survie, prévision, régressions, classification, introduction au Machine Learning. Formation de base prévue avant pour les débutants.">
+<title>Formations en analyse de données avec R | R Fan</title>
+<meta name="description" content="Formation certifiante R Fan sur Zoom. Formation de base : du 25 janvier au 5 février 2027, pour débuter avec R. Formation avancée : du 15 février au 12 mars 2027, formation de base offerte.">
+<meta property="og:title" content="Formations en analyse de données avec R | R Fan">
+<meta property="og:description" content="Formation certifiante R Fan sur Zoom. Formation de base : du 25 janvier au 5 février 2027, pour débuter avec R. Formation avancée : du 15 février au 12 mars 2027, formation de base offerte.">
 <meta property="og:image" content="https://alinkpessostalec9-creator.github.io/rfan/logo.png">
 <link rel="icon" href="icone.png">
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -34,7 +34,6 @@ figure div{height:168px;padding:10px;display:flex;align-items:center;justify-con
 figcaption{border-top:1px solid var(--trait);padding:8px 10px;font-weight:700;font-size:18px;line-height:1.2;text-align:center;flex:1;display:flex;align-items:center;justify-content:center}
 header p.plus{font-size:20px;margin-top:18px}.plus b{color:#fff}
 .ret{display:inline-block;color:var(--bleu);font-size:18px;padding:4px 0}.ti{font-size:34px;color:var(--nuit);margin:2px 0 14px;outline:none}
-.etape2 header .cle,.etape2 header h2,.etape2 .gal,.etape2 .mods,.etape2 .pre,.etape2 .go{display:none}
 .go{display:block;text-align:center;background:var(--jaune);color:var(--nuit);font-weight:700;font-size:26px;border-radius:11px;padding:17px;margin-top:0;text-decoration:none}.go:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 .pre{background:#fff;border-radius:14px;padding:24px;margin:0 0 20px;box-shadow:0 3px 14px rgba(11,31,77,.07)}
 .pre h2{font-size:30px;color:var(--bleu)}.pre p{font-size:22px;line-height:1.35;margin-top:4px}
@@ -70,25 +69,37 @@ button:hover{background:#0f348a}button:disabled{opacity:.65;cursor:wait}button:f
 footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;font-size:18px}footer a{color:#fff;font-weight:700;display:inline-block;padding:5px 0}
 .mods[hidden]{display:none!important}.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:6px}.mods b{display:block;font-size:20px}.mods span{display:block;font-size:18px;opacity:.88;margin-top:3px}
 @media(max-width:620px){.mods{grid-template-columns:1fr}.deux,.ch{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}figure div{height:122px;padding:8px}figcaption{font-size:17px;padding:7px 6px}.cle{grid-template-columns:1fr;gap:10px}.cle div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.cle b{font-size:25px}.cle span{font-size:17px;text-align:right}fieldset{padding:20px 17px}.haut img{height:52px}.cert{font-size:17px;padding:8px 12px}}
+.bloc{border-top:1px solid #41568c;margin-top:30px;padding-top:26px}.bloc h2.nom{font-size:clamp(30px,6.4vw,44px);line-height:1.1;margin:0}.bloc .cle{margin:18px 0 24px}.bloc h3{font-size:25px;margin:0 0 12px}.bloc .mods{margin-bottom:22px}.bloc .st{font-size:21px;font-weight:400;color:#d6e2ff;margin-top:6px}
+.etape2 .pres,.pres[hidden]{display:none!important}
+.off{color:var(--jaune)!important;font-weight:700}
+.offre{background:var(--jaune);color:var(--nuit);border-radius:10px;padding:16px 20px;margin:22px 0 0;font-size:20px;line-height:1.4}.offre b{display:block;font-size:24px;line-height:1.25;margin-bottom:4px}
 </style>
 </head>
 <body>
 <header><div class="w">
   <div class="haut"><img src="logo.png" alt="R Fan"><div class="cert">Formation certifiante</div></div>
-  <h1>Formation avancée</h1>
+  <h1>Formations 2027</h1>
   <p class="st">en analyse de données avec R</p>
-  <div class="cle"><div><b>15 février 2027</b><span>4 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>100 000 FCFA</b><span>(environ 163 $) pour les 4 modules</span></div></div>
-  <h2>Ce que vous saurez faire</h2>
+  <div class="pres">
+  <p class="offre"><b>Formation avancée : la formation de base est offerte</b>Vous n'avez pas les prérequis ? Inscrivez-vous à la formation avancée et suivez d'abord la formation de base. Vous payez seulement 100 000 F CFA (environ 163 $) pour les deux.</p>
+  <section class="bloc" id="base"><h2 class="nom">Formation de base</h2><p class="st">Pour débuter avec R. Aucun prérequis.</p>
+  <div class="cle"><div><b>25 janv. - 5 fév. 2027</b><span>2 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>35 000 F CFA</b><span>(environ 57 $) pour les 5 modules</span></div></div>
+  <h3>Ce que vous saurez faire</h3>
+  <div class="gal"><figure><div><img src="base_rstudio.png" alt="Fenêtre de RStudio avec un script, la console et un graphique"></div><figcaption>Prise en main de RStudio</figcaption></figure><figure><div><img src="base_histogramme.png" alt="Histogramme de l'âge des patients"></div><figcaption>Histogramme</figcaption></figure><figure><div><img src="base_boite.png" alt="Boîtes à moustaches du poids selon le sexe"></div><figcaption>Boîte à moustaches</figcaption></figure><figure><div><img src="base_barres.png" alt="Diagramme en barres de la satisfaction"></div><figcaption>Diagramme en barres</figcaption></figure><figure><div><img src="base_frequences.png" alt="Tableau de fréquences affiché dans R"></div><figcaption>Tableau de fréquences</figcaption></figure><figure><div><img src="base_test.png" alt="Résultat d'un test de Student dans R"></div><figcaption>Comparaison de moyennes</figcaption></figure></div>
+  <h3 style="margin-top:28px">Les 5 modules</h3>
+  <div class="mods"><div><b>1. Prise en main de R et RStudio</b><span>Installation, objets, types de données, packages</span></div><div><b>2. Statistique descriptive et graphiques</b><span>Import Excel, tableaux de fréquences, moyenne, écart-type, graphiques</span></div><div><b>3. Manipulation des données avec Tidyverse</b><span>Filtrer, recoder, créer des variables, regrouper</span></div><div><b>4. Tests d'association</b><span>Khi-deux, Fisher, McNemar, corrélation</span></div><div><b>5. Comparaison de moyennes</b><span>Student, ANOVA, Mann-Whitney, Wilcoxon, Kruskal-Wallis</span></div></div>
+  <a class="go" href="#inscription" data-choix="Formation de base">Je m'inscris à la formation de base</a></section>
+  <section class="bloc" id="avancee"><h2 class="nom">Formation avancée</h2><p class="st">La suite de la formation de base. Prérequis : les bases de R, de la statistique descriptive et des tests. Vous ne les avez pas ? Suivez d'abord la formation de base, elle est comprise dans le prix.</p>
+  <div class="cle"><div><b>15 fév. - 12 mars 2027</b><span>4 semaines sur Zoom</span></div><div><b>20h (GMT+1)</b><span>Lundi, mercredi, vendredi</span></div><div><b>100 000 F CFA</b><span>(environ 163 $) pour les 4 modules<br><span class="off">Formation de base offerte</span></span></div></div>
+  <h3>Ce que vous saurez faire</h3>
   <div class="gal"><figure><div><img src="carte.png" alt="Carte des cas par commune"></div><figcaption>Cartes et analyse spatiale</figcaption></figure><figure><div><img src="nuage.png" alt="Nuage de mots tiré d'avis de patients"></div><figcaption>Nuage de mots-clés</figcaption></figure><figure><div><img src="classification.png" alt="Groupes d'individus sur un plan factoriel"></div><figcaption>Classification et profils</figcaption></figure><figure><div><img src="prevision.png" alt="Courbe avec prévision"></div><figcaption>Séries temporelles et prévision</figcaption></figure><figure><div><img src="survie.png" alt="Deux courbes de survie"></div><figcaption>Analyse de survie</figcaption></figure><figure><div><img src="acp.png" alt="Communes sur le plan de l'ACP"></div><figcaption>ACP, AFC et ACM</figcaption></figure></div>
-  <h2 style="margin-top:30px">Les 4 modules</h2>
+  <h3 style="margin-top:28px">Les 4 modules</h3>
   <div class="mods"><div><b>1. Méthodes factorielles</b><span>ACP, AFC et ACM, classification (CAH, k-means)</span></div><div><b>2. Régressions</b><span>Linéaire, logistique et extensions, Poisson et binomiale négative</span></div><div><b>3. Temps, survie et texte</b><span>Séries temporelles, analyse de survie, analyse textuelle</span></div><div><b>4. Analyse spatiale, Machine Learning et projet</b><span>Analyse spatiale, <strong style="color:var(--jaune)">nouveau : introduction au Machine Learning</strong>, accompagnement et restitution du projet final</span></div></div>
+  <a class="go" href="#inscription" data-choix="Formation avancée">Je m'inscris à la formation avancée</a></section>
+  </div>
 </div></header>
 <main class="w">
   <div id="page">
-    <section class="pre"><h2>Prérequis</h2>
-      <p>Avoir les bases de R, de la statistique descriptive et des tests statistiques.</p>
-      <div class="base"><h3>Vous n'avez pas ces bases ?</h3><p>Profitez d'abord de notre <b>formation de base</b>, du 25 janvier au 5 février 2027 : 5 modules, 2 semaines sur Zoom. Le prix dépendra du nombre de participants.</p></div></section>
-    <a class="go" id="go" href="#inscription">Je m'inscris</a>
 
     <form id="f" novalidate hidden>
       <a class="ret" href="#">Retour à la présentation</a>
@@ -115,10 +126,9 @@ footer{background:var(--nuit);color:#d6e2ff;padding:22px 0;text-align:center;fon
       </fieldset>
 
       <fieldset><h2>Votre choix</h2>
-        <div class="c" data-c="choix" role="group" aria-labelledby="q5"><div class="q" id="q5">Quelle formation souhaitez-vous suivre ? <span class="o">*</span></div><p class="ind">Vous pouvez cocher les deux.</p><div class="ch une">
-          <label><input type="checkbox" name="choix" value="Formation avancée"><span><b>Formation avancée</b><small>15 février - 12 mars, 100 000 FCFA (environ 163 $)</small></span></label>
-          <label><input type="checkbox" name="choix" value="Formation de base"><span><b>Formation de base</b><small>Pour ceux qui n'ont pas les prérequis : 25 janvier - 5 février, prix selon le nombre de participants</small></span></label>
-          <label><input type="checkbox" name="choix" value="Je voudrais un conseil"><span><b>Je voudrais un conseil</b><small>Je ne sais pas encore laquelle choisir</small></span></label></div><p class="err">Cochez au moins une réponse.</p></div>
+        <div class="c" data-c="choix" role="group" aria-labelledby="q5"><div class="q" id="q5">Quelle formation souhaitez-vous suivre ? <span class="o">*</span></div><div class="ch une">
+          <label><input type="radio" name="choix" value="Formation de base"><span><b>Formation de base</b><small>25 janvier - 5 février 2027, 35 000 F CFA (environ 57 $)</small></span></label>
+          <label><input type="radio" name="choix" value="Formation avancée"><span><b>Formation avancée (formation de base offerte)</b><small>15 février - 12 mars 2027, 100 000 F CFA (environ 163 $) pour les deux formations</small></span></label></div><p class="err">Choisissez une formation.</p></div>
         <div class="c"><label for="attentes">Qu'attendez-vous de cette formation ? (facultatif)</label><p class="ind">Par exemple : analyser les données de mon mémoire.</p><textarea id="attentes" name="attentes" maxlength="800"></textarea></div>
       </fieldset>
       <p id="msg" role="alert" hidden></p>
@@ -143,6 +153,7 @@ function etape(premier) {
   if (!premier || n) scrollTo(0, 0);
   if (n && !premier) $("ti").focus({ preventScroll: true });
 }
+document.querySelectorAll(".go").forEach(x => x.addEventListener("click", () => { f.querySelectorAll("input[name=choix]").forEach(c => { c.checked = c.value === x.dataset.choix; }); }));
 addEventListener("hashchange", () => etape(false)); etape(true);
 const ESSAI = location.hostname === "localhost";   // sur le PC : essai, rien n'est envoyé
 let auto = "";
@@ -198,11 +209,11 @@ f.addEventListener("submit", async e => {
     if (r.statut !== "ok" && r.statut !== "doublon") throw { m: /service/.test(r.message || "") ? "Les inscriptions en ligne ouvrent bientôt. Écrivez-nous sur WhatsApp au +229 01 58 97 18 43." : r.message };
     const dbl = r.statut === "doublon";
     $("ft").textContent = dbl ? "Vous êtes déjà enregistré(e)" : "Merci " + d.prenom + ", c'est bien reçu";
-    $("fx").textContent = dbl ? "Une réponse existe déjà avec cet e-mail ou ce numéro. Pour changer votre choix, écrivez-nous sur WhatsApp." : "Votre choix : " + d.choix.join(", ") + ".";
+    $("fx").textContent = dbl ? "Une réponse existe déjà avec cet e-mail ou ce numéro. Pour changer votre choix, écrivez-nous sur WhatsApp." : "Votre choix : " + (d.choix[0] === "Formation avancée" ? "Formation avancée, avec la formation de base offerte." : "Formation de base.");
     $("fm").hidden = dbl;
-    $("fe").textContent = "Nous vous écrivons à " + d.email + ". " + "Vous y trouverez " + (d.choix.length > 1 ? "les liens des deux groupes WhatsApp : formation avancée et formation de base." : "le lien du groupe WhatsApp de la " + (d.choix[0] === "Formation avancée" ? "formation avancée." : "formation de base."));
+    $("fe").textContent = "Nous vous écrivons à " + d.email + ". " + "Vous y trouverez " + (d.choix[0] === "Formation avancée" ? "les liens de vos deux groupes WhatsApp : formation de base (offerte) et formation avancée." : "le lien du groupe WhatsApp de la formation de base.");
     $("fw").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Bonjour, je viens de remplir le formulaire des formations R 2027 (" + d.nom + " " + d.prenom + ").");
-    document.querySelectorAll(".cle,header h2,.gal,.mods,.go").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
+    document.querySelectorAll(".pres").forEach(x => x.hidden = true); $("page").hidden = true; $("fin").hidden = false; scrollTo(0, 0); $("fin").focus({ preventScroll: true });
   } catch (x) { $("msg").textContent = x.m || "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez."; $("msg").hidden = false; }
   finally { $("b").disabled = false; $("b").textContent = "Envoyer"; }
 });
