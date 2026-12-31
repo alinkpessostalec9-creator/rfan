@@ -14,17 +14,20 @@ main.w{padding-top:6px;padding-bottom:50px}.b{background:#fff;padding:22px 24px;
 .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ch div{background:#fff;border-top:6px solid var(--corail);padding:20px 22px;box-shadow:0 6px 20px rgba(10,63,158,.1)}.ch b{display:block;font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1.1}.ch span{color:var(--gris);font-weight:600}
 .gr{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.gr .large{grid-column:1/-1}
 .r{display:grid;grid-template-columns:minmax(120px,1fr) 1.5fr 86px;gap:12px;align-items:center;padding:6px 0;line-height:1.25}.r div{background:#e3f0fa;height:16px}.r i{height:16px;background:var(--bleu);display:block;min-width:3px}.r b{text-align:right;white-space:nowrap}.r small{color:var(--gris);font-weight:600;font-size:15px}
-.jr{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid #8fb2d2}.jr div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700}.jr i{display:block;background:var(--bleu)}.jr div:last-child i{background:var(--corail)}.ax{display:flex;justify-content:space-between;color:var(--gris);font-size:15px;margin-top:6px}.note{color:var(--gris);text-align:center;margin-top:20px}
-@media(max-width:900px){.haut,.gr{grid-template-columns:1fr}}@media(max-width:640px){.w{padding:0 16px}h1{font-size:23px}header img{height:46px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr;gap:10px}.ch div{display:flex;align-items:center;gap:14px;padding:12px 18px}.ch b{font-size:34px;min-width:64px}.r{grid-template-columns:1fr 70px}.r div{grid-row:2;grid-column:1/-1}.b{padding:18px}.jr{gap:3px;font-size:14px}}
+.jr{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid #8fb2d2}.jr div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700}.jr i{display:block;background:var(--bleu)}.jr div:last-child i{background:var(--corail)}.ax{display:flex;justify-content:space-between;color:var(--gris);font-size:15px;margin-top:6px}.li{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}.li>div{border-top:1px solid var(--trait);padding:13px 0;display:flex;flex-direction:column;gap:9px}.li b,.li small{display:block}.li small{color:var(--gris);font-size:15px;line-height:1.35}.li span{margin-bottom:auto}.li p{display:flex;gap:8px}.li a,.li button{font-weight:700;font-size:15px;padding:9px 15px;border:2px solid var(--bleu);color:var(--bleu);background:#fff;text-decoration:none}.li a{background:var(--bleu);color:#fff}.li .z a{background:var(--corail);border-color:var(--corail)}.h3{font-size:16px;font-weight:800;color:var(--rouge);margin:20px 0 8px}h2+.h3{margin-top:0}
+.esp{margin-bottom:18px}
+.note{color:var(--gris);text-align:center;margin-top:20px}
+@media(max-width:900px){.haut,.gr{grid-template-columns:1fr}.li{grid-template-columns:1fr 1fr}}@media(max-width:640px){.li{grid-template-columns:1fr}.li a,.li button{flex:1;text-align:center;padding:12px 8px}.w{padding:0 16px}h1{font-size:23px}header img{height:46px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr;gap:10px}.ch div{display:flex;align-items:center;gap:14px;padding:12px 18px}.ch b{font-size:34px;min-width:64px}.r{grid-template-columns:1fr 70px}.r div{grid-row:2;grid-column:1/-1}.b{padding:18px}.jr{gap:3px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><div class="w"><img src="../logo.png" alt="R Fan"><h1>Webinaire gratuit<small>Du 3 au 7 février 2027</small></h1><div class="act" id="act" hidden><button class="f" id="xl">Excel</button><button class="f" id="pdf">PDF</button><button id="maj">Actualiser</button><button id="out">Quitter</button></div></div></header>
+<header><div class="w"><img src="../logo.png" alt="R Fan"><h1>Webinaire gratuit<small>Du 3 au 7 février 2027</small></h1><div class="act" id="act" hidden><button id="ml" aria-expanded="false" aria-controls="liens">Mes liens</button><button class="f" id="xl">Excel</button><button class="f" id="pdf">PDF</button><button id="maj">Actualiser</button><button id="out">Quitter</button></div></div></header>
 <main class="w">
   <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" required>
     <label class="g"><input type="checkbox" id="voir">Afficher le code</label><label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
   <div id="tb" hidden>
     <p id="info" role="alert" hidden></p>
+    <section class="b esp" id="liens" hidden><h2>Mes liens</h2><p class="h3">Pour lancer la séance</p><div class="li" id="l1"></div><p class="h3">À partager</p><div class="li" id="l2"></div><p class="h3">Pour gérer</p><div class="li" id="l3"></div><p class="h3">Messages WhatsApp à copier</p><div class="li"><div><span><b>Pour inviter</b><small>Programme et lien d'inscription</small></span><p><button data-m="m1">Copier</button></p></div><div><span><b>Pour une personne inscrite</b><small>Zoom, Drive et affiche</small></span><p><button data-m="m2">Copier</button></p></div></div><pre id="m1" hidden></pre><pre id="m2" hidden></pre></section>
     <div class="haut"><section class="b tot"><b id="tot"></b><span id="tott"></span></section><section class="ch" id="ch"></section></div>
     <div class="gr"><section class="b large"><h2>Inscriptions des 14 derniers jours</h2><div class="jr" id="jr"></div><div class="ax"><span id="j0"></span><span>aujourd'hui</span></div></section>
     <section class="b"><h2>Pays</h2><div id="pays"></div></section><section class="b"><h2>Domaines</h2><div id="dom"></div></section><section class="b"><h2>Niveau d'études</h2><div id="etu"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
@@ -36,13 +39,59 @@ const API = "https://script.google.com/macros/s/AKfycbzb9VQ6LErXWFIjBmA8b5RVgIxo
 const $ = i => document.getElementById(i), h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 let L = [], code = "";
 const TZ = { timeZone: "Africa/Porto-Novo" }, jour = t => new Date(t).toLocaleDateString("fr-FR", TZ), quand = t => t ? new Date(t).toLocaleString("fr-FR", { ...TZ, dateStyle: "short", timeStyle: "short" }) : "";
-const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Oui"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Non"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Non"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], mail: i ? "oui" : "", attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
+const DEMO = { statut: "ok", prive: { zoom: "https://us06web.zoom.us/j/12345678901?pwd=essai", codes: "ID de réunion : 123 4567 8901, code secret : 000000", drive: "https://drive.google.com/drive/folders/essai", groupe: "https://chat.whatsapp.com/essai", feuille: "https://docs.google.com/spreadsheets/essai" }, visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Oui"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Non"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Non"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], mail: i ? "oui" : "", attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
 
 
+/* Liens et messages. Les liens privés viennent du serveur après le code, ils ne sont jamais écrits dans cette page. */
+function mesLiens(p) {
+  const W = "https://alinkpessostalec9-creator.github.io/rfan/webinaire/", id = (String(p.zoom).match(/\/j\/(\d+)/) || [])[1], YT = "https://www.youtube.com/@rfan01", CH = "https://whatsapp.com/channel/0029VbBlML5KWEKuIdaz9a2l", LK = "https://www.linkedin.com/groups/18146022/";
+  const poser = (el, T) => { $(el).innerHTML = T.filter(x => /^https:/.test(x[2] || "")).map(x => `<div class="${x[3] || ""}"><span><b>${h(x[0])}</b><small>${h(x[1])}</small></span><p><a href="${h(x[2])}" target="_blank" rel="noopener">Ouvrir</a><button data-c="${h(x[2])}">Copier</button></p></div>`).join(""); };
+  poser("l1", [["Démarrer Zoom", "Avec votre compte Zoom, puis Démarrer", id && "https://zoom.us/meeting/" + id, "z"], ["YouTube Studio", "Voir et régler le direct", "https://studio.youtube.com/channel/UChBjU8W6GnTcpEsWe53de-g/livestreaming"], ["Notre chaîne YouTube", "Vérifier que le direct est parti", YT]]);
+  poser("l2", [["Page d'inscription", "À partager partout", W], ["J'y participe", "Mettre sa photo sur l'affiche", W + "participe.html"], ["Lien Zoom des participants", (p.codes ? p.codes + ". " : "") + "Seulement pour les inscrits et les intervenants", p.zoom], ["Drive des ressources", "Logiciels, supports et bases de données", p.drive], ["Groupe WhatsApp R Fan", "La communauté", p.groupe], ["Chaîne WhatsApp R Fan", "Les annonces", CH], ["Groupe LinkedIn R Fan", "La communauté", LK]]);
+  poser("l3", [["Feuille des inscrits", "Google Sheets, avec votre compte", p.feuille], ["Inscrits à la formation", "L'autre tableau de bord, même code", "https://alinkpessostalec9-creator.github.io/rfan/tableau.html"], ["Page de la formation", "Formation de base et formation avancée", "https://alinkpessostalec9-creator.github.io/rfan/"]]);
+  const fin = "\n\nRejoignez la communauté R Fan\nChaîne WhatsApp : " + CH + (p.groupe ? "\nGroupe WhatsApp : " + p.groupe : "") + "\nGroupe LinkedIn : " + LK;
+  $("m1").textContent = `📊 *WEBINAIRE GRATUIT R FAN*
+*De la recherche à des données fiables : méthodologie, terrain, R, audit et analyse*
+
+📅 Du mercredi 3 au dimanche 7 février 2027
+🕗 Chaque soir à 20h (GMT+1), en ligne sur Zoom
+
+*Au programme*
+Jour 1 : Méthodologie de la recherche
+Jour 2 : Méthodologie pratique sur le terrain
+Jour 3 : Initiation à R
+Jour 4 : Audit d'une base de données
+Jour 5 : Introduction à l'analyse de données
+
+C'est gratuit et ouvert à tous. L'inscription est obligatoire :
+👉 ${W}` + fin;
+  $("m2").textContent = `Bonjour,
+
+Votre inscription au *webinaire gratuit R Fan* est bien enregistrée.
+
+📅 Du mercredi 3 au dimanche 7 février 2027, chaque soir à 20h (GMT+1). La salle ouvre à 19h30.
+
+*Entrer dans la salle Zoom* (le même lien pour les 5 jours) :
+${p.zoom || ""}${p.codes ? "\n" + p.codes : ""}
+
+*Les logiciels et les supports* :
+${p.drive || ""}
+
+*Avant le vendredi 5 février*, installez R et RStudio. Le guide est dans le dossier.
+
+*Dites que vous y serez*, avec votre photo sur l'affiche :
+${W}participe.html
+
+Vous pouvez aussi suivre en direct sur YouTube : ${YT}` + fin;
+}
+async function copier(b, s) { let ok = true; try { await navigator.clipboard.writeText(s); } catch (e) { const a = document.createElement("textarea"); a.value = s; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); } const t = b.dataset.t = b.dataset.t || b.textContent; b.textContent = ok ? "Copié" : "Non copié"; setTimeout(() => { b.textContent = t; }, 1800); }
+$("ml").onclick = () => { const o = $("liens").hidden; $("liens").hidden = !o; $("ml").setAttribute("aria-expanded", o); $("ml").textContent = o ? "Fermer mes liens" : "Mes liens"; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-c],[data-m]"); if (b) copier(b, b.dataset.c || $(b.dataset.m).textContent); });
 const formation = c => c;
 async function charger() {
   const r = ESSAI ? DEMO : await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "tableau", liste: "webinaire", code }) })).json();
   if (r.statut !== "ok" || !Array.isArray(r.inscrits)) throw { m: r.message || "Réponse inattendue." };
+  mesLiens(r.prive || {});
   L = r.inscrits.map(x => ({ ...x, wa: String(x.wa), choix: formation(String(x.choix)) })).sort((a, b) => b.date - a.date);
   const n = f => L.filter(f).length, av = x => x.choix === "Oui", auj = jour(Date.now());
   $("tot").textContent = L.length; $("tott").textContent = (L.length > 1 ? "inscrits" : "inscrit") + ", dont " + n(x => jour(x.date) === auj) + " aujourd'hui";
