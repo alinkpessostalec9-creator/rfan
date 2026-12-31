@@ -1,0 +1,37 @@
+{
+ "id": "/rfan/webinaire/tableau.html",
+ "name": "R Fan Webinaire",
+ "short_name": "R Fan Webinaire",
+ "lang": "fr",
+ "start_url": "/rfan/webinaire/tableau.html",
+ "scope": "/rfan/webinaire/tableau.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#0b1f4d",
+ "icons": [
+  {
+   "src": "app-admin-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-admin-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "app-admin-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-admin-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
