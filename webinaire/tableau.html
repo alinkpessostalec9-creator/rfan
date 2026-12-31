@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Inscrits au webinaire | R Fan</title><link rel="icon" href="../icone.png"><link rel="apple-touch-icon" href="../app-tableau-192.png"><meta name="apple-mobile-web-app-title" content="R Fan Webinaire"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1f4d">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{--bleu:#1c6fb8;--corail:#e9654a;--rouge:#b8321a;--encre:#141a2e;--gris:#4a5670;--trait:#c9dcee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--encre);background:linear-gradient(180deg,#fff,#d9ecfa 340px,#eaf4fc 800px);font:500 17px/1.45 Montserrat,"Segoe UI",Arial,sans-serif}h1,h2,p{margin:0}[hidden]{display:none!important}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}header .w{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}header img{height:62px}h1{font-size:28px;font-weight:900;letter-spacing:-.045em;color:var(--bleu);line-height:1.05;margin-right:auto}h1 small{display:block;font-size:16px;font-weight:600;letter-spacing:0;color:var(--gris);margin-top:4px}
+button{font:700 16px Montserrat,"Segoe UI",sans-serif;border:2px solid var(--bleu);background:#fff;color:var(--bleu);padding:10px 17px;cursor:pointer}button.f,#go{background:var(--corail);border-color:var(--corail);color:#fff}button:hover{filter:brightness(.95)}button:disabled{opacity:.6}:focus-visible{outline:3px solid #0a3f9e;outline-offset:2px}.act{display:flex;gap:9px;flex-wrap:wrap}
+main.w{padding-top:6px;padding-bottom:50px}.b{background:#fff;padding:22px 24px;box-shadow:0 6px 20px rgba(10,63,158,.1)}h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+#cx{max-width:430px;margin:30px auto;border-top:6px solid var(--corail)}#cx label{font-weight:700;display:block}#cx .g{display:flex;gap:10px;align-items:center;font-weight:500;margin:13px 0}#cx .g input{width:20px;height:20px;accent-color:var(--corail)}#cx button{width:100%}#code{width:100%;font:inherit;padding:11px 13px;border:2px solid #8fb2d2;margin-top:7px}#er,#info{color:var(--rouge);font-weight:700;margin-top:12px}
+.haut{display:grid;grid-template-columns:1.15fr 2fr;gap:18px;margin-bottom:18px}.tot{background:linear-gradient(160deg,#2b93dc,#0a3fb4);color:#fff;display:flex;flex-direction:column;justify-content:center}.tot b{font-size:92px;font-weight:900;letter-spacing:-.05em;line-height:.95}.tot span{font-size:19px;font-weight:600;margin-top:6px}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ch div{background:#fff;border-top:6px solid var(--corail);padding:20px 22px;box-shadow:0 6px 20px rgba(10,63,158,.1)}.ch b{display:block;font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1.1}.ch span{color:var(--gris);font-weight:600}
+.gr{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.gr .large{grid-column:1/-1}
+.r{display:grid;grid-template-columns:minmax(120px,1fr) 1.5fr 86px;gap:12px;align-items:center;padding:6px 0;line-height:1.25}.r div{background:#e3f0fa;height:16px}.r i{height:16px;background:var(--bleu);display:block;min-width:3px}.r b{text-align:right;white-space:nowrap}.r small{color:var(--gris);font-weight:600;font-size:15px}
+.jr{display:flex;align-items:flex-end;gap:6px;height:170px;border-bottom:2px solid #8fb2d2}.jr div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:700}.jr i{display:block;background:var(--bleu)}.jr div:last-child i{background:var(--corail)}.ax{display:flex;justify-content:space-between;color:var(--gris);font-size:15px;margin-top:6px}.note{color:var(--gris);text-align:center;margin-top:20px}
+@media(max-width:900px){.haut,.gr{grid-template-columns:1fr}}@media(max-width:640px){.w{padding:0 16px}h1{font-size:23px}header img{height:46px}.act{width:100%}.act button{flex:1 1 40%}.ch{grid-template-columns:1fr;gap:10px}.ch div{display:flex;align-items:center;gap:14px;padding:12px 18px}.ch b{font-size:34px;min-width:64px}.r{grid-template-columns:1fr 70px}.r div{grid-row:2;grid-column:1/-1}.b{padding:18px}.jr{gap:3px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="../logo.png" alt="R Fan"><h1>Webinaire gratuit<small>Du 3 au 7 février 2027</small></h1><div class="act" id="act" hidden><button class="f" id="xl">Excel</button><button class="f" id="pdf">PDF</button><button id="maj">Actualiser</button><button id="out">Quitter</button></div></div></header>
+<main class="w">
+  <form class="b" id="cx"><label for="code">Votre code secret</label><input type="password" id="code" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="current-password" required>
+    <label class="g"><input type="checkbox" id="voir">Afficher le code</label><label class="g"><input type="checkbox" id="garde">Rester connecté sur cet appareil</label><button id="go">Ouvrir</button><p id="er" role="alert" hidden></p></form>
+  <div id="tb" hidden>
+    <p id="info" role="alert" hidden></p>
+    <div class="haut"><section class="b tot"><b id="tot"></b><span id="tott"></span></section><section class="ch" id="ch"></section></div>
+    <div class="gr"><section class="b large"><h2>Inscriptions des 14 derniers jours</h2><div class="jr" id="jr"></div><div class="ax"><span id="j0"></span><span>aujourd'hui</span></div></section>
+    <section class="b"><h2>Pays</h2><div id="pays"></div></section><section class="b"><h2>Domaines</h2><div id="dom"></div></section><section class="b"><h2>Niveau d'études</h2><div id="etu"></div></section><section class="b"><h2>Niveau avec R</h2><div id="niv"></div></section></div>
+    <p class="note">Les noms et les contacts sont dans les fichiers Excel et PDF.</p>
+  </div>
+</main>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzb9VQ6LErXWFIjBmA8b5RVgIxoRBz3OsqF8jY7kBXvTj-9b-loJ4HjlMa4fTLBW6Bj/exec", ESSAI = location.hostname === "localhost";
+const $ = i => document.getElementById(i), h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+let L = [], code = "";
+const TZ = { timeZone: "Africa/Porto-Novo" }, jour = t => new Date(t).toLocaleDateString("fr-FR", TZ), quand = t => t ? new Date(t).toLocaleString("fr-FR", { ...TZ, dateStyle: "short", timeStyle: "short" }) : "";
+const DEMO = { statut: "ok", visites: 41, inscrits: [["Dossou", "Test A", "Bénin", "Un peu", "Oui"], ["Kouassi", "Test B", "Côte d'Ivoire", "Oui, assez bien", "Non"], ["<img src=x onerror=alert(1)>", "Test C", "Togo", "Non, jamais utilisé", "Non"]].map((x, i) => ({ date: Date.now() - i * 864e5, nom: x[0], prenom: x[1], pays: x[2], wa: "+22900000000", email: "adresse.assez.longue" + i + "@example.com", etudes: "Master", domaine: "Statistique, data science ; Santé publique", niveau: x[3], acquis: "Importer des données ; Faire un graphique", choix: x[4], mail: i ? "oui" : "", attentes: "Analyser mes données d'enquête (mémoire) et l'interprétation des résultats" })) };
+
+
+const formation = c => c;
+async function charger() {
+  const r = ESSAI ? DEMO : await (await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "tableau", liste: "webinaire", code }) })).json();
+  if (r.statut !== "ok" || !Array.isArray(r.inscrits)) throw { m: r.message || "Réponse inattendue." };
+  L = r.inscrits.map(x => ({ ...x, wa: String(x.wa), choix: formation(String(x.choix)) })).sort((a, b) => b.date - a.date);
+  const n = f => L.filter(f).length, av = x => x.choix === "Oui", auj = jour(Date.now());
+  $("tot").textContent = L.length; $("tott").textContent = (L.length > 1 ? "inscrits" : "inscrit") + ", dont " + n(x => jour(x.date) === auj) + " aujourd'hui";
+  $("ch").innerHTML = [[n(av), "Veulent l'attestation"], [n(x => x.mail === "oui"), "E-mails envoyés"], [r.visites, "Visites de la page"]].map(x => `<div><b>${Number(x[0])}</b><span>${x[1]}</span></div>`).join("");
+  const J = [...Array(14)].map((_, i) => jour(Date.now() - (13 - i) * 864e5)), N = J.map(j => n(x => jour(x.date) === j)), m = Math.max(1, ...N);
+  $("jr").innerHTML = N.map((v, i) => `<div title="${J[i]} : ${v}">${v || ""}<i style="height:${v / m * 80}%"></i></div>`).join(""); $("j0").textContent = J[0].slice(0, 5);
+  barres("pays", x => x.pays); barres("niv", x => x.niveau); barres("etu", x => x.etudes); barres("dom", x => String(x.domaine).split(" ; ").map(d => /^Autre/.test(d) ? "Autre" : d)); $("cx").hidden = true; $("tb").hidden = $("act").hidden = false;
+}
+function barres(id, f, max = 10) { const c = {}; L.forEach(x => [].concat(f(x)).forEach(k => { k = k || "Non précisé"; c[k] = (c[k] || 0) + 1; }));
+  let t = Object.entries(c).sort((a, b) => b[1] - a[1]); if (t.length > max) t = [...t.slice(0, max - 1), ["Autres (" + (t.length - max + 1) + ")", t.slice(max - 1).reduce((s, x) => s + x[1], 0)]];
+  const m = Math.max(1, ...t.map(x => x[1])); $(id).innerHTML = t.map(x => `<div class="r"><span>${h(x[0])}</span><div><i style="width:${x[1] / m * 100}%"></i></div><b>${x[1]} <small>${Math.round(x[1] / L.length * 100)} %</small></b></div>`).join("") || "Pas encore d'inscrit."; }
+const plat = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), choisis = () => L;
+const memo = v => { try { v === null ? localStorage.removeItem("rfan_tb") : v !== undefined && localStorage.setItem("rfan_tb", v); return localStorage.getItem("rfan_tb") || ""; } catch (e) { return ""; } };
+async function ouvrir() { $("go").disabled = $("maj").disabled = true; $("er").hidden = true; try { await charger(); return true; } catch (e) { if (e.m && /Code/.test(e.m)) memo(null); $("tb").hidden = $("act").hidden = true; $("cx").hidden = false; $("er").textContent = e.m || "Connexion impossible. Vérifiez Internet et réessayez."; $("er").hidden = false; } finally { $("go").disabled = $("maj").disabled = false; } }
+$("cx").onsubmit = async e => { e.preventDefault(); code = $("code").value.trim(); if (await ouvrir()) { if ($("garde").checked) memo(code); $("code").value = ""; } };
+$("voir").onchange = e => { $("code").type = e.target.checked ? "text" : "password"; };
+$("maj").onclick = ouvrir; $("out").onclick = () => { memo(null); location.reload(); };
+
+/* Téléchargements : la liste affichée (recherche et choix compris) */
+function donner(oct, type, nom) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([oct], { type })); a.download = nom; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+const essayer = f => async () => { $("info").hidden = true; try { await f(); } catch (e) { console.error(e); $("info").textContent = "Le fichier n'a pas pu être créé. Réessayez."; $("info").hidden = false; } };
+
+function zip(F) { // archive sans compression
+  const T = [...Array(256)].map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const enc = new TextEncoder(), P = [], C = []; let pos = 0, tc = 0; const le = (...v) => { const o = []; v.forEach(([x, n]) => { for (let i = 0; i < n; i++) o.push((x >>> (8 * i)) & 255); }); return new Uint8Array(o); };
+  for (const [nom, txt] of F) { const n = enc.encode(nom), d = enc.encode(txt); let c = 0xFFFFFFFF; for (const b of d) c = T[(c ^ b) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
+    const com = [[20, 2], [0x800, 2], [0, 2], [0, 2], [0x5A21, 2], [c, 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    P.push(le([0x04034b50, 4], ...com), n, d); const ce = le([0x02014b50, 4], [20, 2], ...com, [0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]); C.push(ce, n); tc += ce.length + n.length; pos += 30 + n.length + d.length; }
+  return new Blob([...P, ...C, le([0x06054b50, 4], [0, 2], [0, 2], [F.length, 2], [F.length, 2], [tc, 4], [pos, 4], [0, 2])]);
+}
+function excel(R) {
+  const K = [["N°", 6], ["Date", 17], ["Nom", 18], ["Prénom(s)", 20], ["Pays", 15], ["WhatsApp", 20], ["E-mail", 32], ["Niveau d'études", 16], ["Domaine", 34], ["Niveau avec R", 20], ["Sait déjà faire", 40], ["Attestation", 14], ["Question", 55]];
+  const X = s => h(String(s == null ? "" : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")), col = i => String.fromCharCode(65 + i), cel = (v, i, l, s) => typeof v === "number" ? `<c r="${col(i)}${l}" s="${s}"><v>${v}</v></c>` : `<c r="${col(i)}${l}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
+  const lig = R.map((x, k) => [k + 1, quand(x.date), x.nom, x.prenom, x.pays, x.wa, x.email, x.etudes, x.domaine, x.niveau, x.acquis, x.choix, x.attentes]);
+  const T = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', M = "http://schemas.openxmlformats.org/", S = M + "spreadsheetml/2006/main", O = M + "officeDocument/2006/relationships", ct = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  const bord = ["left", "right", "top", "bottom"].map(b => `<${b} style="thin"><color rgb="FFCFD6E6"/></${b}>`).join(""), fin = "M" + (lig.length + 1);
+  return zip([["[Content_Types].xml", T + `<Types xmlns="${M}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${ct}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
+    ["_rels/.rels", T + `<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml", T + `<workbook xmlns="${S}" xmlns:r="${O}"><sheets><sheet name="Inscrits" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Inscrits!$A$1:$M$${lig.length + 1}</definedName></definedNames></workbook>`],
+    ["xl/_rels/workbook.xml.rels", T + `<Relationships xmlns="${M}package/2006/relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml", T + `<styleSheet xmlns="${S}"><fonts count="2"><font><sz val="12"/><name val="Times New Roman"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Times New Roman"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B1F4D"/></patternFill></fill></fills><borders count="2"><border/><border>${bord}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf xfId="0"/><xf fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>`],
+    ["xl/worksheets/sheet1.xml", T + `<worksheet xmlns="${S}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${K.map((k, i) => `<col min="${i + 1}" max="${i + 1}" width="${k[1]}" customWidth="1"/>`).join("")}</cols><sheetData><row r="1" ht="24" customHeight="1">${K.map((k, i) => cel(k[0], i, 1, 1)).join("")}</row>${lig.map((l, k) => `<row r="${k + 2}">${l.map((v, i) => cel(v, i, k + 2, 2)).join("")}</row>`).join("")}</sheetData><autoFilter ref="A1:${fin}"/></worksheet>`]]);
+}
+
+const WIN = { "€": 128, "…": 133, "Œ": 140, "‘": 145, "’": 146, "“": 147, "”": 148, "•": 149, "–": 150, "—": 151, "œ": 156 };
+function octets(s) { return [...String(s == null ? "" : s).replace(/\s+/g, " ")].map(c => { if (WIN[c]) return String.fromCharCode(WIN[c]); if (c.charCodeAt(0) > 255 || c.length > 1) c = plat(c).charAt(0); const k = c.charCodeAt(0); return k > 31 && k < 256 ? c : "?"; }).join(""); }
+async function pdf(R) {
+  try { await Promise.all([document.fonts.load("20px Tinos"), document.fonts.load("bold 20px Tinos")]); } catch (e) {}
+  const cx = document.createElement("canvas").getContext("2d"), larg = (s, t, g) => { cx.font = (g ? "bold " : "") + "100px 'Times New Roman',Tinos,serif"; return cx.measureText(s).width * t / 100; };
+  const W = 842, H = 595, G = 28, t = 9, il = 11, K = [["N°", 24], ["Nom et prénom(s)", 100], ["Attestation", 92], ["Pays", 58], ["WhatsApp", 82], ["E-mail", 124], ["Études et domaine", 108], ["Niveau avec R", 64], ["Question", 134]];
+  const couper = (s, w, g) => { const o = []; let l = ""; for (let m of String(s == null ? "" : s).split(/\s+/)) { if (l && larg(l + " " + m, t, g) <= w) { l += " " + m; continue; } if (l) o.push(l); while (larg(m, t, g) > w) { let k = m.length - 1; while (k > 1 && larg(m.slice(0, k), t, g) > w) k--; o.push(m.slice(0, k)); m = m.slice(k); } l = m; } o.push(l); return o; };
+  const txt = (s, x, y, z, g, c) => `BT /F${g ? 2 : 1} ${z} Tf ${c || "0.08 0.13 0.25"} rg ${x.toFixed(1)} ${y.toFixed(1)} Td (${octets(s).replace(/[\\()]/g, "\\$&")}) Tj ET\n`, rect = (x, y, w, z, c) => `${c} rg ${x} ${y.toFixed(1)} ${w} ${z.toFixed(1)} re f\n`;
+  const P = []; let c = "", y = 0;
+  const entete = () => { c += rect(G, y - 20, W - 2 * G, 20, "0.043 0.122 0.302"); let x = G; K.forEach(k => { c += txt(k[0], x + 4, y - 13.5, 9.5, 1, "1 1 1"); x += k[1]; }); y -= 20; };
+  c += txt("R Fan - Inscriptions au webinaire de février 2027", G, H - 44, 19, 1, "0.075 0.25 0.66") + txt(R.length + (R.length > 1 ? " inscrits" : " inscrit") + ", liste du " + quand(Date.now()), G, H - 62, 12, 0); y = H - 76; entete();
+  R.forEach((x, k) => {
+    const cel = [[k + 1], [x.nom + " " + x.prenom, quand(x.date)], x.choix.split(" ; "), [x.pays], [x.wa], [x.email], [x.etudes, x.domaine], [x.niveau], [x.attentes]].map((v, i) => v.flatMap((s, j) => couper(s, K[i][1] - 8, i === 1 && !j).map(l => [l, i === 1 && !j])));
+    let i0 = 0; const n = Math.max(...cel.map(v => v.length));
+    while (i0 < n) { let place = Math.floor((y - 40 - 10) / il); if (place < Math.min(n - i0, 38)) { P.push(c); c = ""; y = H - 32; entete(); place = Math.floor((y - 50) / il); }
+      const m = Math.min(n - i0, place), z = m * il + 8; if (k % 2) c += rect(G, y - z, W - 2 * G, z, "0.955 0.967 0.99"); let X = G;
+      cel.forEach((v, i) => { v.slice(i0, i0 + m).forEach((l, j) => { c += txt(l[0], X + 4, y - 12 - j * il, t, l[1]); }); X += K[i][1]; }); y -= z; c += rect(G, y, W - 2 * G, .6, "0.81 0.84 0.9"); i0 += m; }
+  });
+  P.push(c);
+  const O = ["<</Type/Catalog/Pages 2 0 R>>", `<</Type/Pages/Kids[${P.map((_, i) => 5 + 2 * i + " 0 R").join(" ")}]/Count ${P.length}>>`, ...["Times-Roman", "Times-Bold"].map(f => `<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`)];
+  P.forEach((p, i) => { p += txt("Page " + (i + 1) + " / " + P.length, W - G - 50, 20, 9, 0); O.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6 + 2 * i} 0 R>>`, `<</Length ${p.length}>>\nstream\n${p}\nendstream`); });
+  let d = "%PDF-1.4\n"; const pos = O.map((o, i) => { const p = d.length; d += `${i + 1} 0 obj\n${o}\nendobj\n`; return p; }), xr = d.length;
+  d += `xref\n0 ${O.length + 1}\n0000000000 65535 f \n` + pos.map(p => String(p).padStart(10, "0") + " 00000 n \n").join("") + `trailer\n<</Size ${O.length + 1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+  return Uint8Array.from(d, z => z.charCodeAt(0));
+}
+$("xl").onclick = essayer(() => donner(excel(choisis()), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Inscrits webinaire février 2027.xlsx"));
+$("pdf").onclick = essayer(async () => donner(await pdf(choisis()), "application/pdf", "Inscrits webinaire février 2027.pdf"));
+code = memo(); if (code) ouvrir();
+</script>
+</body>
+</html>
