@@ -172,7 +172,7 @@ function etape(premier) {
   if (!premier || n) scrollTo(0, 0);
   if (n && !premier) $("ti").focus({ preventScroll: true });
 }
-document.querySelectorAll(".go").forEach(x => x.addEventListener("click", () => { f.querySelectorAll("input[name=choix]").forEach(c => { c.checked = c.value === x.dataset.choix; }); }));
+document.querySelectorAll(".go[data-choix]").forEach(x => x.addEventListener("click", () => { f.querySelectorAll("input[name=choix]").forEach(c => { c.checked = c.value === x.dataset.choix; }); }));
 document.querySelectorAll("[data-voir]").forEach(x => x.onclick = e => { e.preventDefault(); document.getElementById(x.dataset.voir).scrollIntoView({ behavior: "smooth" }); });
 addEventListener("hashchange", () => etape(false)); etape(true);
 const ESSAI = location.hostname === "localhost";   // sur le PC : essai, rien n'est envoyé
