@@ -20,7 +20,7 @@ button:disabled{background:#c3ccd5;color:#4c5966;cursor:default}:focus-visible{o
 <script>
 const $=i=>document.getElementById(i),c=$("c"),x=c.getContext("2d"),fond=new Image(),B={x:484,y:586,w:632,h:648};let im=null,f="carre",px=0,py=0,z=1;
 const TXTE="Je participe au webinaire gratuit de R Fan : De la recherche à des données fiables (méthodologie, terrain, R, audit et analyse).\nDu 3 au 7 février 2027, à 20h (GMT+1), en ligne sur Zoom.\n\nInscription gratuite et obligatoire :\nhttps://alinkpessostalec9-creator.github.io/rfan/webinaire/";
-function dessine(){$("gd").hidden=true;if(fond.naturalWidth)x.drawImage(fond,0,0,1600,1600);const r=f==="rond",cx=B.x+B.w/2,cy=B.y+B.h/2,R=318;x.save();x.beginPath();if(r)x.arc(cx,cy,R,0,7);else x.rect(B.x,B.y,B.w,B.h);x.fillStyle="#eaf4fc";x.fill();x.clip();
+function dessine(){$("gd").hidden=true;$("m").textContent="";if(fond.naturalWidth)x.drawImage(fond,0,0,1600,1600);const r=f==="rond",cx=B.x+B.w/2,cy=B.y+B.h/2,R=318;x.save();x.beginPath();if(r)x.arc(cx,cy,R,0,7);else x.rect(B.x,B.y,B.w,B.h);x.fillStyle="#eaf4fc";x.fill();x.clip();
  if(im){const s=Math.max(B.w/im.width,B.h/im.height)*z,w=im.width*s,h=im.height*s,mx=(w-B.w)/2,my=(h-B.h)/2;px=Math.max(-mx,Math.min(mx,px));py=Math.max(-my,Math.min(my,py));x.drawImage(im,cx-w/2+px,cy-h/2+py,w,h)}
  else{x.fillStyle="#1c6fb8";x.beginPath();x.arc(cx,cy-70,95,0,7);x.fill();x.beginPath();x.ellipse(cx,cy+190,185,150,0,Math.PI,0);x.fill();x.font="700 38px Montserrat,Arial";x.textAlign="center";x.fillText("Votre photo ici",cx,cy+250)}
  x.restore();x.strokeStyle=r?"#fff":"#1c6fb8";x.lineWidth=r?12:5;x.beginPath();if(r)x.arc(cx,cy,R,0,7);else x.rect(B.x,B.y,B.w,B.h);x.stroke();
